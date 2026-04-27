@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin{% endblock %} · VibeCoding CMS</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' cdnjs.cloudflare.com; img-src 'self' data: https:; font-src 'self' cdnjs.cloudflare.com">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="/static/css/site.css" rel="stylesheet">
+  {# HTMX 2.0.4 from cdnjs (CSP allows cdnjs.cloudflare.com only). Pin version on upgrade. #}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.4/htmx.min.js" defer></script>
+</head>
+<body class="bg-darker text-slate-200 min-h-screen">
+  {% if admin %}
+    <nav class="glass-card border-b border-white/10 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-14 text-sm">
+        <div class="flex items-center gap-6">
+          <a href="/admin" class="font-bold flex items-center gap-2">
+            <i class="fa-solid fa-terminal text-neon"></i> VibeCoding CMS
+          </a>
+          <a href="/admin" class="hover:text-neon">Dashboard</a>
+          <a href="/admin/content" class="hover:text-neon">Content</a>
+          <a href="/admin/leads" class="hover:text-neon">Leads</a>
+          <a href="/admin/stats" class="hover:text-neon">Stats</a>
+          <a href="/admin/repos" class="hover:text-neon">Repos</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="/admin/account" class="text-slate-400 hover:text-white">{{ admin.username }}</a>
+          <form method="post" action="/admin/logout" class="inline">
+            <input type="hidden" name="_csrf" value="{{ csrf or '' }}">
+            <button class="text-slate-400 hover:text-danger">Logout</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+  {% endif %}
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

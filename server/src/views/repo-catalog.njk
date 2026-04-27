@@ -1,0 +1,40 @@
+{% extends "layouts/base.njk" %}
+
+{% block content %}
+<nav class="fixed w-full z-50 glass-card border-b-0 border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16 items-center">
+      <a href="/" class="flex items-center gap-2">
+        <i class="fa-solid fa-terminal text-neon text-2xl"></i>
+        <span class="font-bold text-xl tracking-tight">Vibe<span class="text-neon">Coding</span> <span class="text-slate-500 text-sm font-normal hidden md:inline">/ Repo Catalog</span></span>
+      </a>
+      <a href="/" class="bg-neon hover:bg-emerald-600 text-dark px-4 py-2 rounded-lg font-bold text-sm transition">← Về Landing</a>
+    </div>
+  </div>
+</nav>
+
+<header class="pt-32 pb-12 text-center max-w-4xl mx-auto px-4">
+  <div class="section-tag bg-accent/10 text-accent border border-accent/30 mb-4 mx-auto">
+    <i class="fa-solid fa-book-bookmark"></i> Catalog Open-Source · 39 repo
+  </div>
+  <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
+    Tool Set Bonus · <span class="gradient-text">Khám Phá Repo</span>
+  </h1>
+  <p class="text-slate-400 text-lg">
+    39 repo open-source được cập nhật theo giờ từ GitHub. Stars, license, last push — sống thật, không cứng.
+  </p>
+</header>
+
+{% if categories.length === 0 %}
+  <section class="py-20 text-center text-slate-400">
+    <i class="fa-solid fa-circle-info text-warning text-4xl mb-3"></i>
+    <p>Catalog đang được đồng bộ. Vui lòng quay lại sau ít phút.</p>
+  </section>
+{% else %}
+  {% for group in categories %}
+    {% include "partials/repo-section.njk" %}
+  {% endfor %}
+{% endif %}
+
+{% include "partials/footer.njk" %}
+{% endblock %}

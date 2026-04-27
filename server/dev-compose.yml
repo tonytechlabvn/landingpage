@@ -1,0 +1,24 @@
+# Local-dev Postgres only. Production compose is in deployment/ (Phase 07).
+# Bring up:  docker compose -f dev-compose.yml up -d
+# Tear down: docker compose -f dev-compose.yml down -v   # purges data
+volumes:
+  landingpage-pgdata-dev:
+
+services:
+  landingpage-db-dev:
+    image: postgres:16-alpine
+    container_name: landingpage-db-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: landingpage
+      POSTGRES_PASSWORD: landingpage
+      POSTGRES_DB: landingpage
+    ports:
+      - "127.0.0.1:54320:5432"
+    volumes:
+      - landingpage-pgdata-dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U landingpage"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

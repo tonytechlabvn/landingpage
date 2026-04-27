@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding for Digital Marketing — Khoá 1 · Khai Giảng 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0B1120',
+                        darker: '#060913',
+                        neon: '#10B981',
+                        accent: '#3B82F6',
+                        danger: '#EF4444',
+                        warning: '#F59E0B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0B1120; color: #F8FAFC; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #10B981 0%, #3B82F6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-text-google {
+            background: linear-gradient(135deg, #4285F4 0%, #EA4335 33%, #FBBC04 66%, #34A853 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-text-danger {
+            background: linear-gradient(135deg, #EF4444 0%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glow-button { position: relative; }
+        .glow-button::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #10B981, #3B82F6, #10B981);
+            z-index: -1;
+            border-radius: 0.6rem;
+            filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .glow-button:hover::before { opacity: 1; }
+
+        .typing-animation {
+            overflow: hidden;
+            border-right: .15em solid #10B981;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .05em;
+            animation: typing 4s steps(60, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #10B981; } }
+
+        .pill { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .55rem; border-radius: 999px; font-size: .7rem; font-weight: 600; }
+        .pill-green { background: rgba(16,185,129,.15); color: #10B981; border: 1px solid rgba(16,185,129,.3); }
+        .pill-yellow { background: rgba(245,158,11,.15); color: #F59E0B; border: 1px solid rgba(245,158,11,.3); }
+        .pill-blue { background: rgba(59,130,246,.15); color: #3B82F6; border: 1px solid rgba(59,130,246,.3); }
+        .pill-purple { background: rgba(168,85,247,.15); color: #A855F7; border: 1px solid rgba(168,85,247,.3); }
+        .pill-pink { background: rgba(236,72,153,.15); color: #F472B6; border: 1px solid rgba(236,72,153,.3); }
+        .pill-slate { background: rgba(148,163,184,.15); color: #CBD5E1; border: 1px solid rgba(148,163,184,.3); }
+
+        .section-tag {
+            display: inline-flex; align-items: center; gap: .5rem;
+            padding: .35rem 1rem; border-radius: 999px;
+            font-size: .8rem; font-weight: 700; letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        /* 5 Levels staircase */
+        .level-card {
+            position: relative;
+            transition: all .3s ease;
+        }
+        .level-card:hover {
+            transform: translateX(8px);
+        }
+        .level-current { box-shadow: 0 0 30px rgba(245, 158, 11, 0.2); }
+        .level-target { box-shadow: 0 0 30px rgba(16, 185, 129, 0.25); }
+        .level-future { box-shadow: 0 0 30px rgba(168, 85, 247, 0.15); }
+    </style>
+</head>
+<body class="antialiased selection:bg-neon selection:text-white">
+
+    <!-- ========================================== -->
+    <!-- NAVBAR -->
+    <!-- ========================================== -->
+    <nav class="fixed w-full z-50 glass-card border-b-0 border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-terminal text-neon text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight">Vibe<span class="text-neon">Coding</span> <span class="text-slate-500 text-sm font-normal hidden md:inline">/ for Digital Marketing</span></span>
+                </div>
+                <div class="hidden md:flex space-x-5 text-sm">
+                    <a href="#attention" class="text-slate-300 hover:text-neon font-medium transition">Thực trạng</a>
+                    <a href="#levels" class="text-slate-300 hover:text-neon font-medium transition">5 Cấp độ</a>
+                    <a href="#layers" class="text-slate-300 hover:text-neon font-medium transition">3 Tầng</a>
+                    <a href="#skill" class="text-slate-300 hover:text-neon font-medium transition">Skill Set</a>
+                    <a href="#desire" class="text-slate-300 hover:text-neon font-medium transition">Lộ trình</a>
+                    <a href="#action" class="text-slate-300 hover:text-neon font-medium transition">Học phí</a>
+                </div>
+                <div>
+                    <a href="#action" class="bg-neon hover:bg-emerald-600 text-dark px-6 py-2 rounded-lg font-bold text-sm transition shadow-[0_0_15px_rgba(16,185,129,0.4)]">Đăng Ký</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- [A] HERO -->
+    <!-- ========================================== -->
+    <section id="attention" class="pt-32 pb-20 relative overflow-hidden min-h-screen flex items-center">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-neon/20 rounded-full blur-[120px] -z-10"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-[120px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-sm font-semibold mb-6">
+                <i class="fa-solid fa-graduation-cap"></i> Mảnh ghép tiếp theo cho học viên đã học marketing với thầy Hoà
+            </div>
+
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                Bạn Đã Có Kiến Thức Marketing.<br />
+                <span class="gradient-text">Giờ Học Cách Tự Build Tool Thực Thi.</span>
+            </h1>
+
+            <p class="mt-4 max-w-3xl mx-auto text-xl text-slate-400 mb-10 leading-relaxed">
+                Khoá <strong class="text-white">Vibe Coding for Digital Marketing</strong> — không dạy kiến thức marketing (thầy Hoà đã làm tốt rồi). Khoá này nâng bạn từ <strong class="text-warning">Level 1 (chat-and-paste)</strong> lên <strong class="text-neon">Level 2-3 (Intent-Driven + Collaborative Engineer)</strong> — đủ để thoát khỏi tool tà đạo và <strong class="text-white">tự build tool thực thi marketing</strong>.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mt-8">
+                <a href="#action" class="glow-button bg-neon text-dark px-8 py-4 rounded-xl font-extrabold text-lg transition flex items-center justify-center gap-2">
+                    Đăng Ký Khoá 1 <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#levels" class="glass-card text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-stairs"></i> Xem 5 Cấp Độ Vibe Coding
+                </a>
+            </div>
+
+            <!-- Demo terminal -->
+            <div class="mt-16 max-w-4xl mx-auto glass-card rounded-xl border border-white/10 overflow-hidden text-left shadow-2xl">
+                <div class="flex items-center px-4 py-2 bg-darker border-b border-white/10 gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <span class="ml-2 text-xs text-slate-500 font-mono">marketer_voice → google_ai_studio.md</span>
+                </div>
+                <div class="p-6 font-mono text-sm md:text-base text-slate-300">
+                    <p class="text-slate-500 mb-1">>> Bạn ra lệnh (bằng tiếng Việt):</p>
+                    <p class="typing-animation text-slate-100">"Dùng skill viral-hook-writer của tôi sinh 20 hook TikTok..."</p>
+                    <p class="text-slate-500 mt-4">>> AI nạp skill từ skill set của bạn...</p>
+                    <p class="text-slate-500">>> Gemini sinh 20 hook đúng tone brand...</p>
+                    <p class="text-accent mt-2">>> Hoàn tất sau 30 giây · Skill này tái sử dụng vô hạn. <i class="fa-solid fa-check-circle"></i></p>
+                </div>
+            </div>
+
+            <div class="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-slate-500">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-neon"></i> 100% White-hat</span>
+                <span class="flex items-center gap-2"><i class="fa-brands fa-google text-neon"></i> Google AI Stack (free)</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-rotate-left text-neon"></i> Hoàn 100% sau 1 tuần</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-gift text-neon"></i> Bonus 3 tháng CLM</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ATTENTION — Vòng lặp -->
+    <!-- ========================================== -->
+    <section class="py-20 bg-darker relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="section-tag bg-danger/10 text-danger border border-danger/30 mb-4">
+                    <i class="fa-solid fa-rotate-left"></i> Sự Thật Đau Lòng
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Có Kiến Thức Marketing Rồi <span class="gradient-text-danger">Vẫn Mắc Kẹt</span></h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Vì bạn chưa có cây cầu nối giữa "biết phải làm gì" và "tự thực thi nó". Cây cầu đó là <strong class="text-white">vibe coding</strong>.</p>
+            </div>
+
+            <div class="max-w-5xl mx-auto mb-12">
+                <div class="grid md:grid-cols-5 gap-3 items-center">
+                    <div class="glass-card p-5 rounded-xl text-center">
+                        <div class="w-12 h-12 mx-auto bg-danger/20 rounded-full flex items-center justify-center text-danger text-xl mb-3"><i class="fa-solid fa-credit-card"></i></div>
+                        <p class="text-sm font-bold text-white">Mua tool lậu</p>
+                    </div>
+                    <div class="text-center text-danger text-2xl"><i class="fa-solid fa-arrow-right hidden md:block"></i><i class="fa-solid fa-arrow-down md:hidden"></i></div>
+                    <div class="glass-card p-5 rounded-xl text-center">
+                        <div class="w-12 h-12 mx-auto bg-orange-500/20 rounded-full flex items-center justify-center text-orange-500 text-xl mb-3"><i class="fa-solid fa-bolt"></i></div>
+                        <p class="text-sm font-bold text-white">Spam đồng loạt</p>
+                    </div>
+                    <div class="text-center text-danger text-2xl"><i class="fa-solid fa-arrow-right hidden md:block"></i><i class="fa-solid fa-arrow-down md:hidden"></i></div>
+                    <div class="glass-card p-5 rounded-xl text-center">
+                        <div class="w-12 h-12 mx-auto bg-danger/20 rounded-full flex items-center justify-center text-danger text-xl mb-3"><i class="fa-solid fa-ban"></i></div>
+                        <p class="text-sm font-bold text-white">Bay nick / Tool chết</p>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <i class="fa-solid fa-rotate text-danger text-2xl animate-spin" style="animation-duration:8s"></i>
+                    <p class="text-slate-500 text-xs mt-1">Lặp lại 1-3 tháng/lần · 3-15tr mất theo</p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto text-center">
+                <p class="text-2xl md:text-3xl font-bold text-white leading-tight">
+                    Bạn không thiếu <span class="gradient-text-danger">kiến thức marketing</span>.<br />
+                    Bạn thiếu <span class="gradient-text">khả năng dùng AI ở cấp cao hơn</span> để thực thi.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- [I1] 5 LEVELS OF AI USAGE -->
+    <!-- ========================================== -->
+    <section id="levels" class="py-24 relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-neon/10 rounded-full blur-[150px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="section-tag bg-warning/10 text-warning border border-warning/30 mb-4">
+                    <i class="fa-solid fa-stairs"></i> Định Vị Bản Thân
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">5 Cấp Độ Dùng AI — <span class="gradient-text">Bạn Sẽ Tiến Hoá Đến Đâu?</span></h2>
+                <p class="text-slate-400 text-lg max-w-3xl mx-auto">Hầu hết marketer đang ở Level 1: chat ChatGPT, copy-paste kết quả. Khoá học này nâng bạn lên Level 2-3. Level 4-5 là Target Zone — đích đến của tuyến lớp Low Coder.</p>
+            </div>
+
+            <!-- Levels Stack -->
+            <div class="space-y-4 max-w-5xl mx-auto">
+                <!-- Level 1 -->
+                <div class="level-card glass-card rounded-2xl p-6 border-l-4 border-l-slate-500">
+                    <div class="grid md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 text-center">
+                            <div class="w-12 h-12 mx-auto bg-slate-700 rounded-lg flex items-center justify-center font-extrabold text-slate-300 text-xl">1</div>
+                        </div>
+                        <div class="md:col-span-7">
+                            <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Level 1 · Builder</p>
+                            <h3 class="font-bold text-white text-lg">Trợ Lý Cơ Bản (Coding Assistant)</h3>
+                            <p class="text-sm text-slate-400">AI hoạt động như công cụ autocomplete · Workflow: Copy-paste prompt · Con người tự lắp ráp logic.</p>
+                        </div>
+                        <div class="md:col-span-4">
+                            <span class="pill pill-slate"><i class="fa-solid fa-circle"></i> Đa số marketer hiện tại</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level 2 - Where students arrive -->
+                <div class="level-card level-current glass-card rounded-2xl p-6 border-l-4 border-l-warning">
+                    <div class="grid md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 text-center">
+                            <div class="w-12 h-12 mx-auto bg-warning/20 border border-warning/50 rounded-lg flex items-center justify-center font-extrabold text-warning text-xl">2</div>
+                        </div>
+                        <div class="md:col-span-7">
+                            <p class="text-xs text-warning font-bold uppercase tracking-wider">Level 2 · Builder</p>
+                            <h3 class="font-bold text-white text-lg">Đối Tác Theo Ý Định (Intent-Driven Partner)</h3>
+                            <p class="text-sm text-slate-400">Mô tả ý định (Intent) · AI sinh file/block code · Người dùng tự hiểu code, tự kết nối và tự debug.</p>
+                        </div>
+                        <div class="md:col-span-4">
+                            <span class="pill pill-yellow"><i class="fa-solid fa-arrow-up"></i> Sau buổi 6 của khoá</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level 3 - Final destination of this course -->
+                <div class="level-card level-target glass-card rounded-2xl p-6 border-l-4 border-l-neon shadow-[0_0_40px_rgba(16,185,129,0.2)]">
+                    <div class="grid md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 text-center">
+                            <div class="w-12 h-12 mx-auto bg-neon/20 border-2 border-neon rounded-lg flex items-center justify-center font-extrabold text-neon text-xl">3</div>
+                        </div>
+                        <div class="md:col-span-7">
+                            <p class="text-xs text-neon font-bold uppercase tracking-wider">Level 3 · Reviewer</p>
+                            <h3 class="font-bold text-white text-lg">Kỹ Sư Cộng Tác (Collaborative Engineer)</h3>
+                            <p class="text-sm text-slate-400">AI nhận thức toàn bộ ngữ cảnh dự án (Project Map) · Workflow: yêu cầu AI sửa lỗi xuyên nhiều file cùng lúc.</p>
+                        </div>
+                        <div class="md:col-span-4">
+                            <span class="pill pill-green"><i class="fa-solid fa-flag"></i> Đích đến Khoá 1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level 4 -->
+                <div class="level-card level-future glass-card rounded-2xl p-6 border-l-4 border-l-purple-500">
+                    <div class="grid md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 text-center">
+                            <div class="w-12 h-12 mx-auto bg-purple-500/20 rounded-lg flex items-center justify-center font-extrabold text-purple-400 text-xl">4</div>
+                        </div>
+                        <div class="md:col-span-7">
+                            <p class="text-xs text-purple-400 font-bold uppercase tracking-wider">Level 4 · Reviewer / Coordinator</p>
+                            <h3 class="font-bold text-white text-lg">Đặc Vụ Bán Tự Trị (Semi-Autonomous Agent)</h3>
+                            <p class="text-sm text-slate-400">Nhóm chuyên gia AI tự lập kế hoạch, phân task, code, test · Con người chuyển sang vai trò kiểm duyệt và điều phối.</p>
+                        </div>
+                        <div class="md:col-span-4">
+                            <span class="pill pill-purple"><i class="fa-solid fa-bullseye"></i> Sau Low Coder 1-2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Level 5 -->
+                <div class="level-card level-future glass-card rounded-2xl p-6 border-l-4 border-l-pink-500">
+                    <div class="grid md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 text-center">
+                            <div class="w-12 h-12 mx-auto bg-pink-500/20 rounded-lg flex items-center justify-center font-extrabold text-pink-400 text-xl">5</div>
+                        </div>
+                        <div class="md:col-span-7">
+                            <p class="text-xs text-pink-400 font-bold uppercase tracking-wider">Level 5 · Architect / Observer</p>
+                            <h3 class="font-bold text-white text-lg">Tự Trị Hoàn Toàn (Fully Autonomous)</h3>
+                            <p class="text-sm text-slate-400">Hệ thống end-to-end · Từ Idea đến Deploy · AI tự thiết kế kiến trúc, lập trình, kiểm thử và bảo mật.</p>
+                        </div>
+                        <div class="md:col-span-4">
+                            <span class="pill pill-pink"><i class="fa-solid fa-crown"></i> Target Zone · Low Coder 3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course positioning summary -->
+            <div class="mt-12 glass-card rounded-2xl p-8 border border-neon/30 max-w-5xl mx-auto">
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <p class="text-warning font-bold text-sm mb-2">XUẤT PHÁT</p>
+                        <p class="text-3xl font-extrabold text-white">Level 1</p>
+                        <p class="text-xs text-slate-400 mt-2">Chat ChatGPT · copy-paste · loay hoay</p>
+                    </div>
+                    <div class="border-x border-white/10">
+                        <p class="text-neon font-bold text-sm mb-2">SAU 12 BUỔI</p>
+                        <p class="text-3xl font-extrabold gradient-text">Level 2-3</p>
+                        <p class="text-xs text-slate-400 mt-2">Intent-Driven · Collaborative Engineer</p>
+                    </div>
+                    <div>
+                        <p class="text-pink-400 font-bold text-sm mb-2">TƯƠNG LAI</p>
+                        <p class="text-3xl font-extrabold text-white">Level 4-5</p>
+                        <p class="text-xs text-slate-400 mt-2">Target Zone · Low Coder 2-3</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- [I2] 3-LAYER COURSE ARCHITECTURE -->
+    <!-- ========================================== -->
+    <section id="layers" class="py-24 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="section-tag bg-accent/10 text-accent border border-accent/30 mb-4">
+                    <i class="fa-solid fa-layer-group"></i> Kiến Trúc Khoá Học
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">3 Tầng Tiến Hoá: <span class="gradient-text">Mindset → Skill Set → Tool Set</span></h2>
+                <p class="text-slate-400 text-lg max-w-3xl mx-auto">Các khoá khác chỉ dạy <strong class="text-warning">Tool Set</strong> (liệt kê tool/repo). Khoá này dạy đủ 3 tầng — vì thiếu tầng nào, hệ thống của bạn cũng sập.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <!-- Layer 1: Mindset -->
+                <div class="glass-card rounded-2xl p-8 border-t-4 border-t-warning">
+                    <div class="text-warning text-4xl mb-4"><i class="fa-solid fa-brain"></i></div>
+                    <p class="text-xs text-warning uppercase font-bold tracking-wider mb-2">Tầng 1 · Buổi 1-3</p>
+                    <h3 class="text-2xl font-bold text-white mb-3">Mindset</h3>
+                    <p class="text-slate-400 text-sm mb-4">Phá tư duy "hỏi-đáp" với AI · Hiểu 5 cấp độ · Ngữ pháp Vibe Prompting để leo từ Level 1 → Level 2.</p>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-warning mt-1"></i><span>Định vị bản thân ở Level nào</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-warning mt-1"></i><span>Vibe Prompting căn bản → nâng cao</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-warning mt-1"></i><span>Setup Google AI Studio + Gemini + Antigravity</span></li>
+                    </ul>
+                </div>
+
+                <!-- Layer 2: Skill Set - HIGHLIGHT -->
+                <div class="glass-card rounded-2xl p-8 border-t-4 border-t-neon relative shadow-[0_0_40px_rgba(16,185,129,0.15)]">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-neon text-dark text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Khác biệt cốt lõi</div>
+                    <div class="text-neon text-4xl mb-4"><i class="fa-solid fa-toolbox"></i></div>
+                    <p class="text-xs text-neon uppercase font-bold tracking-wider mb-2">Tầng 2 · Buổi 4-6</p>
+                    <h3 class="text-2xl font-bold text-white mb-3">Skill Set</h3>
+                    <p class="text-slate-400 text-sm mb-4">Biến <strong class="text-white">kiến thức marketing trong đầu</strong> thành <strong class="text-white">bộ skill AI có thể gọi đi gọi lại</strong>. Đây là tầng khoá AI bình thường bỏ qua.</p>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-neon mt-1"></i><span>Khái niệm Skill / Agent Skill / MCP</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-neon mt-1"></i><span>Build skill set marketing cá nhân</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-neon mt-1"></i><span>Tham khảo ClaudeKit Marketing chuẩn</span></li>
+                    </ul>
+                </div>
+
+                <!-- Layer 3: Tool Set -->
+                <div class="glass-card rounded-2xl p-8 border-t-4 border-t-accent">
+                    <div class="text-accent text-4xl mb-4"><i class="fa-brands fa-github"></i></div>
+                    <p class="text-xs text-accent uppercase font-bold tracking-wider mb-2">Tầng 3 · Buổi 7-9</p>
+                    <h3 class="text-2xl font-bold text-white mb-3">Tool Set</h3>
+                    <p class="text-slate-400 text-sm mb-4">Năng lực khai thác bất kỳ repo open source nào · Phương pháp 5 bước biến repo lạ thành tool riêng.</p>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-accent mt-1"></i><span>Phương pháp 5 bước khai thác repo</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-accent mt-1"></i><span>5 repo case study tiêu biểu</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-accent mt-1"></i><span>Catalog 39 repo bonus tự đào sâu</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Final phase: Build & Ship -->
+            <div class="glass-card rounded-2xl p-8 border border-pink-500/30 bg-gradient-to-r from-slate-900 to-slate-800">
+                <div class="grid md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-2 text-center">
+                        <div class="w-16 h-16 mx-auto bg-pink-500/20 rounded-2xl flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-rocket text-pink-400"></i>
+                        </div>
+                    </div>
+                    <div class="md:col-span-7">
+                        <p class="text-xs text-pink-400 uppercase font-bold tracking-wider mb-1">Phase cuối · Buổi 10-12</p>
+                        <h3 class="text-2xl font-bold text-white mb-2">Build & Ship</h3>
+                        <p class="text-slate-400 text-sm">Ghép Mindset + Skill Set + Tool Set → vibe code 1 chương trình vừa phải bằng Antigravity + landing page bán hàng tự chủ. Demo so sánh Claude Code để thấy "đỉnh núi tiếp theo".</p>
+                    </div>
+                    <div class="md:col-span-3 text-center md:text-right">
+                        <p class="text-xs text-slate-500 mb-1">Kết quả tốt nghiệp</p>
+                        <p class="text-2xl font-extrabold gradient-text">Level 2-3</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- [I3] SKILL SET DEEP DIVE -->
+    <!-- ========================================== -->
+    <section id="skill" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-neon/10 rounded-full blur-[150px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="section-tag bg-neon/10 text-neon border border-neon/30 mb-4">
+                    <i class="fa-solid fa-bolt-lightning"></i> Tầng Khác Biệt Của Khoá
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Biến Kiến Thức Marketing Của Bạn <br /><span class="gradient-text">Thành Bộ "Vũ Khí AI"</span></h2>
+                <p class="text-slate-400 text-lg max-w-3xl mx-auto">Đa số marketer dùng AI theo kiểu Q&A: gõ câu hỏi → nhận trả lời → quên. Lần sau gõ lại từ đầu. Đây là dùng AI ở Level 1. Khoá này dạy bạn <strong class="text-white">đóng gói know-how thành Skill</strong> — AI nạp vào là chạy đúng cách bạn muốn, mãi mãi.</p>
+            </div>
+
+            <!-- The Skill Concept -->
+            <div class="grid md:grid-cols-2 gap-8 items-center mb-16">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-6">Skill là gì? Là <em>"công thức nấu ăn"</em> cho AI.</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-neon/20 border border-neon/30 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-1 text-neon text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold">Skill cơ bản</p>
+                                <p class="text-sm text-slate-400">Markdown + ngữ cảnh đóng gói know-how của bạn (VD: <em>"viết hook TikTok cho beauty niche theo công thức 3-2-1"</em>). AI nạp vào là viết đúng kiểu bạn dạy.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-neon/20 border border-neon/30 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-2 text-neon text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold">Agent Skill</p>
+                                <p class="text-sm text-slate-400">Skill có thể <strong class="text-white">tự thực thi hành động</strong> — không chỉ trả lời mà còn cào dữ liệu, gọi API, lưu file, đăng bài (bám sát ToS).</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-neon/20 border border-neon/30 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-3 text-neon text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold">Skill Set</p>
+                                <p class="text-sm text-slate-400">Bộ sưu tập skill cá nhân — sau 12 buổi bạn có <strong class="text-white">5-10 skill marketing riêng</strong>, dùng đi dùng lại, mỗi tháng càng giàu hơn.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Visual: Skill examples -->
+                <div class="glass-card rounded-2xl p-6 border border-neon/20">
+                    <p class="text-xs text-neon font-mono uppercase tracking-wider mb-4">// VÍ DỤ SKILL SET CỦA 1 MARKETER</p>
+
+                    <div class="space-y-3">
+                        <div class="bg-darker/80 rounded-lg p-3 border border-white/5 flex items-center gap-3">
+                            <i class="fa-solid fa-fire text-orange-400"></i>
+                            <div class="flex-grow">
+                                <p class="font-mono text-sm text-slate-200">@viral-hook-writer</p>
+                                <p class="text-[11px] text-slate-500">Sinh hook TikTok theo công thức 3-2-1</p>
+                            </div>
+                        </div>
+                        <div class="bg-darker/80 rounded-lg p-3 border border-white/5 flex items-center gap-3">
+                            <i class="fa-solid fa-magnifying-glass-chart text-blue-400"></i>
+                            <div class="flex-grow">
+                                <p class="font-mono text-sm text-slate-200">@competitor-analyzer</p>
+                                <p class="text-[11px] text-slate-500">Cào & phân tích USP đối thủ</p>
+                            </div>
+                        </div>
+                        <div class="bg-darker/80 rounded-lg p-3 border border-white/5 flex items-center gap-3">
+                            <i class="fa-solid fa-pen-fancy text-purple-400"></i>
+                            <div class="flex-grow">
+                                <p class="font-mono text-sm text-slate-200">@brand-tone-writer</p>
+                                <p class="text-[11px] text-slate-500">Viết caption đúng giọng brand X</p>
+                            </div>
+                        </div>
+                        <div class="bg-darker/80 rounded-lg p-3 border border-white/5 flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-green-400"></i>
+                            <div class="flex-grow">
+                                <p class="font-mono text-sm text-slate-200">@cold-email-personalizer</p>
+                                <p class="text-[11px] text-slate-500">Cá nhân hoá email outreach 100 lead</p>
+                            </div>
+                        </div>
+                        <div class="bg-darker/80 rounded-lg p-3 border border-white/5 flex items-center gap-3">
+                            <i class="fa-solid fa-chart-line text-pink-400"></i>
+                            <div class="flex-grow">
+                                <p class="font-mono text-sm text-slate-200">@weekly-report-builder</p>
+                                <p class="text-[11px] text-slate-500">Tự sinh báo cáo tuần cho client</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-500 mt-4 italic">+ N skill khác bạn tự build trong khoá...</p>
+                </div>
+            </div>
+
+            <!-- ClaudeKit positioning -->
+            <div class="glass-card rounded-3xl p-8 md:p-12 border border-purple-500/30">
+                <div class="grid md:grid-cols-3 gap-8 items-center">
+                    <div class="md:col-span-2">
+                        <div class="section-tag bg-purple-500/10 text-purple-400 border border-purple-500/30 mb-4">
+                            <i class="fa-solid fa-tag"></i> Skill Chuẩn Của Expert
+                        </div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-white mb-3">ClaudeKit Marketing — Tham Khảo Để Học Cách Build</h3>
+                        <p class="text-slate-400 mb-4">Nếu skill cá nhân là "công thức nhà bạn nấu", thì <strong class="text-white">ClaudeKit Marketing</strong> tại <a href="https://claudekit.cc" target="_blank" class="text-purple-400 underline">claudekit.cc</a> là "công thức của chuyên gia bán cho bạn". Học viên nhận <strong class="text-white">mã giảm giá riêng</strong> để mua tham khảo.</p>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-purple-400 mt-1 text-xs"></i><span><strong class="text-white">Buổi 6</strong> bóc tách 1 vài skill ClaudeKit để học cấu trúc skill chuẩn</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-purple-400 mt-1 text-xs"></i><span>Không bắt buộc mua — học viên có thể học cách build skill rồi tự quyết</span></li>
+                            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-purple-400 mt-1 text-xs"></i><span>Mã giảm giá gửi sau khi đăng ký khoá học</span></li>
+                        </ul>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-6xl text-purple-400 mb-4"><i class="fa-solid fa-percent"></i></div>
+                        <p class="font-bold text-white">Mã giảm giá</p>
+                        <p class="text-xs text-slate-500">Tự mua tại claudekit.cc</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- [I4] TOOL SET — Google Stack + 5 Repos -->
+    <!-- ========================================== -->
+    <section id="toolset" class="py-24 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="section-tag bg-blue-500/10 text-blue-400 border border-blue-500/30 mb-4">
+                    <i class="fa-solid fa-toolbox"></i> Tầng 3 · Tool Set
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Google Stack <span class="text-slate-500">+</span> <span class="gradient-text">5 Repo Tiêu Biểu</span></h2>
+                <p class="text-slate-400 text-lg max-w-3xl mx-auto">Stack học viên dùng trong khoá: <strong class="gradient-text-google">Google AI Studio + Gemini + Stitch + Antigravity</strong> (free tier đủ học hết khoá). Lớp Low Coder 1 sẽ chuyển sang Claude Code.</p>
+            </div>
+
+            <!-- Google stack mini -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+                <div class="glass-card rounded-xl p-5 hover:border-blue-500/50 transition">
+                    <div class="text-3xl mb-3"><i class="fa-solid fa-flask text-blue-400"></i></div>
+                    <h4 class="font-bold text-white text-sm mb-1">Google AI Studio</h4>
+                    <p class="text-xs text-slate-500">Sandbox prompt + test model</p>
+                </div>
+                <div class="glass-card rounded-xl p-5 hover:border-blue-500/50 transition">
+                    <div class="text-3xl mb-3"><i class="fa-solid fa-gem text-blue-400"></i></div>
+                    <h4 class="font-bold text-white text-sm mb-1">Google Gemini</h4>
+                    <p class="text-xs text-slate-500">Bộ não viết code</p>
+                </div>
+                <div class="glass-card rounded-xl p-5 hover:border-blue-500/50 transition">
+                    <div class="text-3xl mb-3"><i class="fa-solid fa-palette text-blue-400"></i></div>
+                    <h4 class="font-bold text-white text-sm mb-1">Google Stitch</h4>
+                    <p class="text-xs text-slate-500">UI design AI</p>
+                </div>
+                <div class="glass-card rounded-xl p-5 hover:border-blue-500/50 transition">
+                    <div class="text-3xl mb-3"><i class="fa-solid fa-rocket text-blue-400"></i></div>
+                    <h4 class="font-bold text-white text-sm mb-1">Antigravity</h4>
+                    <p class="text-xs text-slate-500">IDE agentic của Google</p>
+                </div>
+            </div>
+
+            <!-- 5-step methodology -->
+            <div class="glass-card rounded-2xl p-8 mb-10 border border-accent/30">
+                <p class="text-center text-accent text-xs font-bold uppercase tracking-wider mb-6">Phương Pháp 5 Bước · Áp Dụng Cho Bất Kỳ Repo Nào</p>
+                <div class="grid md:grid-cols-5 gap-4 items-center">
+                    <div class="text-center">
+                        <div class="w-12 h-12 mx-auto bg-slate-700 rounded-full flex items-center justify-center font-bold text-slate-200">1</div>
+                        <p class="text-xs text-slate-300 mt-2 font-bold">Tìm</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 mx-auto bg-slate-700 rounded-full flex items-center justify-center font-bold text-slate-200">2</div>
+                        <p class="text-xs text-slate-300 mt-2 font-bold">Đọc</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 mx-auto bg-slate-700 rounded-full flex items-center justify-center font-bold text-slate-200">3</div>
+                        <p class="text-xs text-slate-300 mt-2 font-bold">Setup</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 mx-auto bg-neon/20 border-2 border-neon rounded-full flex items-center justify-center font-bold text-neon">4</div>
+                        <p class="text-xs text-neon mt-2 font-bold">Vibe Code</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 mx-auto bg-slate-700 rounded-full flex items-center justify-center font-bold text-slate-200">5</div>
+                        <p class="text-xs text-slate-300 mt-2 font-bold">Tích hợp</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Repo cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+                <div class="glass-card rounded-2xl p-5 hover:border-neon/50 transition">
+                    <div class="flex items-start justify-between mb-2">
+                        <h3 class="text-base font-bold text-white">Crawl4AI</h3>
+                        <span class="pill pill-blue text-[10px]">#1</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-mono mb-2">~58k ⭐ · Apache 2.0</p>
+                    <p class="text-xs text-slate-400">Cào website thành markdown → feed AI sạch sẽ.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 hover:border-neon/50 transition">
+                    <div class="flex items-start justify-between mb-2">
+                        <h3 class="text-base font-bold text-white">ScrapeGraphAI</h3>
+                        <span class="pill pill-blue text-[10px]">#2</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-mono mb-2">~21k ⭐ · MIT</p>
+                    <p class="text-xs text-slate-400">Cào bằng prompt tiếng Việt, không cần XPath.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 hover:border-neon/50 transition">
+                    <div class="flex items-start justify-between mb-2">
+                        <h3 class="text-base font-bold text-white">MoviePy + Whisper</h3>
+                        <span class="pill pill-purple text-[10px]">#3</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-mono mb-2">~14k + ~98k ⭐ · MIT</p>
+                    <p class="text-xs text-slate-400">Edit video + transcribe đa ngôn ngữ batch.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 hover:border-neon/50 transition">
+                    <div class="flex items-start justify-between mb-2">
+                        <h3 class="text-base font-bold text-white">Browser Use</h3>
+                        <span class="pill pill-blue text-[10px]">#4</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-mono mb-2">~65k ⭐ · MIT</p>
+                    <p class="text-xs text-slate-400">AI agent điều khiển browser như con người.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 hover:border-neon/50 transition">
+                    <div class="flex items-start justify-between mb-2">
+                        <h3 class="text-base font-bold text-white">Pillow + rembg</h3>
+                        <span class="pill pill-purple text-[10px]">#5</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-mono mb-2">~12k + ~17k ⭐ · MIT</p>
+                    <p class="text-xs text-slate-400">Batch image processing + remove background.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 border-dashed border-slate-700">
+                    <div class="text-center pt-2">
+                        <i class="fa-solid fa-infinity text-2xl text-slate-600 mb-1"></i>
+                        <p class="font-bold text-slate-400 text-sm">+ N repo bạn tự khai thác</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-slate-500 text-xs">
+                <i class="fa-solid fa-circle-info mr-1"></i> Catalog 39 repo open source kèm theo (file HTML interactive) — bonus tự nghiên cứu, không phải nội dung dạy.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- CLM Live Demo -->
+    <!-- ========================================== -->
+    <section id="clm" class="py-24 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-pink-500/10 rounded-full blur-[150px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="section-tag bg-pink-500/10 text-pink-400 border border-pink-500/30 mb-4">
+                    <i class="fa-solid fa-utensils"></i> Tôi Đang Ăn Chính Món Tôi Nấu
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4"><span class="gradient-text">CLM</span> — Sản Phẩm Vibe Coding Thật</h2>
+                <p class="text-slate-400 text-lg max-w-3xl mx-auto">Giảng viên tự vibe code ra <strong class="text-white">CLM (clm.tonytechlab.com)</strong> — tool auto content đang phục vụ công việc marketing thật mỗi ngày. Học viên được giải phẫu kiến trúc và <strong class="text-white">dùng thử miễn phí 3 tháng</strong>.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-8">
+                <div class="glass-card rounded-2xl border border-pink-500/20 overflow-hidden shadow-2xl">
+                    <div class="flex items-center px-4 py-2 bg-darker border-b border-white/10 gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        <span class="ml-2 text-xs text-slate-500 font-mono">clm.tonytechlab.com</span>
+                    </div>
+                    <div class="p-6 bg-gradient-to-br from-slate-900 to-slate-800">
+                        <div class="text-center py-6">
+                            <i class="fa-solid fa-pen-to-square text-6xl text-pink-400 mb-4"></i>
+                            <h4 class="text-2xl font-bold text-white mb-2">CLM</h4>
+                            <p class="text-sm text-slate-400 mb-4">Content Lifecycle Management</p>
+                            <div class="grid grid-cols-3 gap-3 mt-6">
+                                <div class="bg-darker/50 p-3 rounded-lg border border-white/5">
+                                    <i class="fa-solid fa-magnifying-glass text-pink-400"></i>
+                                    <p class="text-[10px] text-slate-400 mt-1">Research</p>
+                                </div>
+                                <div class="bg-darker/50 p-3 rounded-lg border border-white/5">
+                                    <i class="fa-solid fa-pencil text-pink-400"></i>
+                                    <p class="text-[10px] text-slate-400 mt-1">Sinh content</p>
+                                </div>
+                                <div class="bg-darker/50 p-3 rounded-lg border border-white/5">
+                                    <i class="fa-solid fa-paper-plane text-pink-400"></i>
+                                    <p class="text-[10px] text-slate-400 mt-1">Đăng đa kênh</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-4">CLM trong khoá = 3 vai trò</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-pink-500/20 border border-pink-500/30 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-eye text-pink-400"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Bằng chứng vibe coding hoạt động thật</p>
+                                <p class="text-sm text-slate-400">Không nghe lý thuyết — bạn nhìn 1 sản phẩm thật, xài thật, bán thật.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-pink-500/20 border border-pink-500/30 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-flask text-pink-400"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Case study giải phẫu trong lớp</p>
+                                <p class="text-sm text-slate-400">Buổi 10: bóc tách kiến trúc CLM — từ ý tưởng → vibe prompt → repo nào → ghép ra sao.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-pink-500/20 border border-pink-500/30 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-gift text-pink-400"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Bonus: 3 tháng dùng CLM miễn phí</p>
+                                <p class="text-sm text-slate-400">Học viên khoá 1 nhận tài khoản 90 ngày — vừa làm content thật, vừa nhìn thấy "đích đến" của Low Coder 2-3.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="mt-6 glass-card p-4 rounded-lg border border-warning/30 text-sm text-slate-300">
+                        <i class="fa-solid fa-circle-info text-warning mr-2"></i>
+                        <strong class="text-white">Lưu ý:</strong> CLM không phải để bạn "dùng cho xong" — mà để nhìn thấy cái có thể tự build sau khi học hết tuyến Low Coder.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- [D] DESIRE — Roadmap 12 buổi -->
+    <!-- ========================================== -->
+    <section id="desire" class="py-24 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="section-tag bg-neon/10 text-neon border border-neon/30 mb-4">
+                    <i class="fa-solid fa-route"></i> Lộ Trình 12 Buổi · 4 Phase
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Mindset → Skill Set → Tool Set → <span class="gradient-text">Build & Ship</span></h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Mỗi phase 3 buổi · Học đều tay, không nhồi nhét · Buổi nào cũng có thực hành tạo ra output dùng được.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Phase 1: Mindset -->
+                <div class="glass-card rounded-2xl p-8 border-l-4 border-l-warning">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-warning/20 border border-warning/30 rounded-lg flex items-center justify-center text-warning font-bold text-xl">1</div>
+                        <div>
+                            <p class="text-xs text-warning font-bold uppercase tracking-wider">Phase 1 · Mindset</p>
+                            <h3 class="font-bold text-white text-xl">Phá Tư Duy & Định Vị</h3>
+                        </div>
+                    </div>
+                    <p class="text-xs text-warning font-mono mb-4">Buổi 1 → 3</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="border-l-2 border-warning/30 pl-3">
+                            <p class="font-bold text-slate-200">B1. 5 Cấp độ AI · Định vị bản thân · Setup Stack</p>
+                            <p class="text-slate-500 text-xs">Hiểu mình đang ở Level nào · Setup Google AI Studio + Gemini + Antigravity · Tool đầu tiên trong 5 phút.</p>
+                        </li>
+                        <li class="border-l-2 border-warning/30 pl-3">
+                            <p class="font-bold text-slate-200">B2. Vibe Prompting Căn Bản</p>
+                            <p class="text-slate-500 text-xs">10 mẫu prompt template · Phá tư duy "hỏi-đáp" → tư duy "ra lệnh có ngữ cảnh".</p>
+                        </li>
+                        <li class="border-l-2 border-warning/30 pl-3">
+                            <p class="font-bold text-slate-200">B3. Vibe Prompting Nâng Cao</p>
+                            <p class="text-slate-500 text-xs">Multi-turn refinement · Project context · Học cách nâng từ Level 1 lên Level 2.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Phase 2: Skill Set - HIGHLIGHT -->
+                <div class="glass-card rounded-2xl p-8 border-l-4 border-l-neon relative shadow-[0_0_40px_rgba(16,185,129,0.15)]">
+                    <div class="absolute -top-3 right-6 bg-neon text-dark text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Khác biệt cốt lõi</div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-neon/20 border border-neon/30 rounded-lg flex items-center justify-center text-neon font-bold text-xl">2</div>
+                        <div>
+                            <p class="text-xs text-neon font-bold uppercase tracking-wider">Phase 2 · Skill Set</p>
+                            <h3 class="font-bold text-white text-xl">Build Vũ Khí Marketing</h3>
+                        </div>
+                    </div>
+                    <p class="text-xs text-neon font-mono mb-4">Buổi 4 → 6</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="border-l-2 border-neon/30 pl-3">
+                            <p class="font-bold text-slate-200">B4. Khái Niệm Skill / Agent Skill / MCP</p>
+                            <p class="text-slate-500 text-xs">Hiểu thấu skill là gì · Khác biệt skill cơ bản và agent skill · Vì sao đây là chìa khoá Level 3.</p>
+                        </li>
+                        <li class="border-l-2 border-neon/30 pl-3">
+                            <p class="font-bold text-slate-200">B5. Build Skill Set Marketing Cá Nhân</p>
+                            <p class="text-slate-500 text-xs">Đóng gói know-how marketing của bạn thành 3-5 skill đầu tiên · Test & dùng thật trong việc.</p>
+                        </li>
+                        <li class="border-l-2 border-neon/30 pl-3">
+                            <p class="font-bold text-slate-200">B6. ClaudeKit Marketing · Skill Chuyên Nghiệp</p>
+                            <p class="text-slate-500 text-xs">Bóc tách skill chuẩn của expert tại claudekit.cc · Học cấu trúc · Áp dụng vào skill cá nhân.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Phase 3: Tool Set -->
+                <div class="glass-card rounded-2xl p-8 border-l-4 border-l-accent">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-accent/20 border border-accent/30 rounded-lg flex items-center justify-center text-accent font-bold text-xl">3</div>
+                        <div>
+                            <p class="text-xs text-accent font-bold uppercase tracking-wider">Phase 3 · Tool Set</p>
+                            <h3 class="font-bold text-white text-xl">Khai Thác Repo Như Pro</h3>
+                        </div>
+                    </div>
+                    <p class="text-xs text-accent font-mono mb-4">Buổi 7 → 9</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="border-l-2 border-accent/30 pl-3">
+                            <p class="font-bold text-slate-200">B7. Phương Pháp 5 Bước · Crawl4AI + ScrapeGraphAI</p>
+                            <p class="text-slate-500 text-xs">Tìm → Đọc → Setup → Vibe Code → Tích hợp · Tool cào đối thủ thực chiến.</p>
+                        </li>
+                        <li class="border-l-2 border-accent/30 pl-3">
+                            <p class="font-bold text-slate-200">B8. Repo Media · MoviePy + Whisper + Pillow</p>
+                            <p class="text-slate-500 text-xs">Batch render reel có sub · Watermark logo · Resize hàng loạt cho campaign.</p>
+                        </li>
+                        <li class="border-l-2 border-accent/30 pl-3">
+                            <p class="font-bold text-slate-200">B9. AI Browser Agent · Browser Use</p>
+                            <p class="text-slate-500 text-xs">Thay thế tool RPA tà đạo · Auto-fill form, đăng bài qua UI an toàn ToS.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Phase 4: Build & Ship -->
+                <div class="glass-card rounded-2xl p-8 border-l-4 border-l-pink-500">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-pink-500/20 border border-pink-500/30 rounded-lg flex items-center justify-center text-pink-400 font-bold text-xl">4</div>
+                        <div>
+                            <p class="text-xs text-pink-400 font-bold uppercase tracking-wider">Phase 4 · Build & Ship</p>
+                            <h3 class="font-bold text-white text-xl">Ghép Tất Cả Thành Sản Phẩm</h3>
+                        </div>
+                    </div>
+                    <p class="text-xs text-pink-400 font-mono mb-4">Buổi 10 → 12</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="border-l-2 border-pink-500/30 pl-3">
+                            <p class="font-bold text-slate-200">B10. Giải Phẫu CLM · Vibe Code Chương Trình Vừa Phải <span class="pill pill-pink ml-1 text-[10px]">Mới</span></p>
+                            <p class="text-slate-500 text-xs">Mổ xẻ CLM của giảng viên · Dựng skeleton chương trình cá nhân bằng Antigravity (ghép skill set + tool set buổi trước).</p>
+                        </li>
+                        <li class="border-l-2 border-pink-500/30 pl-3">
+                            <p class="font-bold text-slate-200">B11. Hoàn Thiện Chương Trình + Landing Page Bán Hàng</p>
+                            <p class="text-slate-500 text-xs">Polish chương trình của bạn · Vibe code 1 trang LP AIDA hosted Vercel · Form thu lead → email/Sheet.</p>
+                        </li>
+                        <li class="border-l-2 border-pink-500/30 pl-3">
+                            <p class="font-bold text-slate-200">B12. Demo Day + Demo Claude Code · Định Hướng</p>
+                            <p class="text-slate-500 text-xs">Trình bày sản phẩm · So sánh nhẹ Antigravity vs Claude Code · Mở cửa Low Coder 1, 2, 3.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Outcome -->
+            <div class="mt-12 glass-card rounded-2xl p-8 border border-neon/30">
+                <div class="grid md:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <div class="text-3xl font-extrabold gradient-text">5+</div>
+                        <p class="text-sm text-slate-400 mt-1">Skill marketing cá nhân (tài sản AI)</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-extrabold gradient-text">3+</div>
+                        <p class="text-sm text-slate-400 mt-1">Tool từ repo open source</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-extrabold gradient-text">1</div>
+                        <p class="text-sm text-slate-400 mt-1">Chương trình vừa phải + Landing Page</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-extrabold gradient-text">L2-3</div>
+                        <p class="text-sm text-slate-400 mt-1">Cấp độ AI tốt nghiệp</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honest expectation -->
+            <div class="mt-8 glass-card rounded-2xl p-6 border border-warning/30 max-w-4xl mx-auto">
+                <p class="text-slate-300 text-sm">
+                    <i class="fa-solid fa-circle-info text-warning mr-2"></i>
+                    <strong class="text-white">Cam kết trung thực:</strong> Sau 12 buổi, bạn ở Level 2-3 — đủ để tự build công cụ marketing cá nhân, không phụ thuộc tool tà đạo. <strong class="text-white">Bạn KHÔNG có 1 SaaS thương mại bán được</strong> — đó là Level 4-5, thuộc phạm vi Vibe Coding For Low Coder 2-3.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- INSTRUCTOR -->
+    <!-- ========================================== -->
+    <section id="instructor" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="section-tag bg-accent/10 text-accent border border-accent/30 mb-4">
+                    <i class="fa-solid fa-user-tie"></i> Đội Ngũ
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-3">Ai Đứng Sau Khoá Học?</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-8">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-neon/20 to-accent/20 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">
+                            <i class="fa-solid fa-terminal text-neon"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-neon uppercase font-bold tracking-wider">Giảng Viên Chính</p>
+                            <h3 class="text-2xl font-bold text-white">Vibe Coder · Marketer · Học trò thầy Hoà</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-neon mt-1 text-xs"></i>
+                            <span><strong class="text-white">2 khoá Vibe Coding</strong> đã giảng thành công cho cộng đồng low-coder.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-neon mt-1 text-xs"></i>
+                            <span><strong class="text-white">Đang hành nghề Digital Marketing</strong> · <strong class="text-purple-300">Học trò chính thức của thầy Hoà</strong> — hiểu chính xác framework thầy đang dạy.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-neon mt-1 text-xs"></i>
+                            <span>Tự vibe code ra <strong class="text-pink-300">CLM (clm.tonytechlab.com)</strong> — sản phẩm thật đang bán.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-info text-warning mt-1 text-xs"></i>
+                            <span class="text-slate-400"><strong class="text-warning">Trung thực:</strong> Đây là lần đầu giảng cho marketer chuyên ngành — vì vậy có chính sách <strong class="text-white">hoàn 100% sau 1 tuần</strong>.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 border border-purple-500/30">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">
+                            <i class="fa-solid fa-user-graduate text-purple-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-purple-400 uppercase font-bold tracking-wider">Bảo Trợ & Đặt Hàng Nội Dung</p>
+                            <h3 class="text-2xl font-bold text-white">Thầy Hoà</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-purple-400 mt-1 text-xs"></i>
+                            <span><strong class="text-white">Chuyên gia Digital Marketing</strong> — chính là người <strong class="text-white">đặt hàng</strong> giảng viên thiết kế khoá này.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-purple-400 mt-1 text-xs"></i>
+                            <span>Khoá học là <strong class="text-white">mảnh ghép tự nhiên</strong> sau lớp marketing của thầy Hoà.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-purple-400 mt-1 text-xs"></i>
+                            <span>Cam kết nội dung sát thực tế <strong class="text-white">cho marketer Việt</strong>, không bê tài liệu nước ngoài.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 glass-card rounded-2xl p-6 border border-white/10 text-center">
+                <p class="text-slate-300">
+                    <i class="fa-solid fa-puzzle-piece text-neon mr-2"></i>
+                    <strong class="text-white">Tại sao combo này hợp lý:</strong> Thầy Hoà dạy bạn <em>biết phải làm gì</em> · Học trò thầy dạy bạn <em>tự build skill set + tool set thực thi điều đó</em>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- [A] ACTION -->
+    <!-- ========================================== -->
+    <section id="action" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark to-slate-900 -z-10"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1/2 bg-neon/10 blur-[150px] -z-10"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="section-tag bg-neon/10 text-neon border border-neon/30 mb-6 mx-auto">
+                    <i class="fa-solid fa-fire"></i> Khai Giảng Khoá 1 · 2026
+                </div>
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">Chọn Gói Phù Hợp Với Bạn</h2>
+                <p class="text-xl text-slate-400">4 gói combo · Tất cả có chính sách hoàn 100% sau 1 tuần.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="glass-card rounded-2xl p-6 flex flex-col">
+                    <p class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-2">Cá nhân</p>
+                    <h3 class="text-xl font-bold text-white mb-2">Solo</h3>
+                    <p class="text-slate-500 text-sm mb-6">1 chỗ học · Marketer tự do</p>
+                    <p class="text-3xl font-extrabold text-white mb-1">8.9<span class="text-lg text-slate-500">tr</span></p>
+                    <p class="text-xs text-slate-500 line-through mb-6">Gốc 15tr</p>
+                    <ul class="space-y-2 text-xs text-slate-300 mb-6 flex-grow">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>12 buổi Zoom</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>3 tháng CLM miễn phí</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Mã giảm ClaudeKit</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Tài liệu vĩnh viễn</li>
+                    </ul>
+                    <button class="w-full bg-white/5 hover:bg-white/10 text-white font-bold py-3 rounded-lg transition border border-white/10">Chọn gói</button>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col border border-accent/30">
+                    <p class="text-xs text-accent uppercase font-bold tracking-wider mb-2">Cặp đôi</p>
+                    <h3 class="text-xl font-bold text-white mb-2">Pair Coder</h3>
+                    <p class="text-slate-500 text-sm mb-6">2 chỗ · Cùng partner / đồng nghiệp</p>
+                    <p class="text-3xl font-extrabold text-white mb-1">14.9<span class="text-lg text-slate-500">tr</span></p>
+                    <p class="text-xs text-neon mb-6">Tiết kiệm 2.9tr</p>
+                    <ul class="space-y-2 text-xs text-slate-300 mb-6 flex-grow">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Mọi quyền lợi Solo · ×2</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Project pair work mỗi buổi</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>1 buổi 1:1 cho cặp</li>
+                    </ul>
+                    <button class="w-full bg-accent hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition">Chọn gói</button>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col border-2 border-neon relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-neon text-dark text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Khuyến nghị</div>
+                    <p class="text-xs text-neon uppercase font-bold tracking-wider mb-2">Lộ trình dài hạn</p>
+                    <h3 class="text-xl font-bold text-white mb-2">Power Path</h3>
+                    <p class="text-slate-500 text-sm mb-6">Foundation + suất ưu tiên Low Coder 1</p>
+                    <p class="text-3xl font-extrabold text-neon mb-1">11.9<span class="text-lg text-slate-500">tr</span></p>
+                    <p class="text-xs text-neon mb-6">Khoá lại giá Low Coder 1</p>
+                    <ul class="space-y-2 text-xs text-slate-300 mb-6 flex-grow">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Mọi quyền lợi Solo</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Suất ưu tiên Low Coder 1</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Giá Low Coder 1 chốt sớm</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Mentor 1:1 hàng tháng</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>6 tháng CLM</li>
+                    </ul>
+                    <button class="w-full glow-button bg-neon text-dark font-extrabold py-3 rounded-lg transition">Chọn gói</button>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col border border-purple-500/30">
+                    <p class="text-xs text-purple-400 uppercase font-bold tracking-wider mb-2">Doanh nghiệp</p>
+                    <h3 class="text-xl font-bold text-white mb-2">Team Agency</h3>
+                    <p class="text-slate-500 text-sm mb-6">5 chỗ · Cho team agency / SME</p>
+                    <p class="text-3xl font-extrabold text-white mb-1">34<span class="text-lg text-slate-500">tr</span></p>
+                    <p class="text-xs text-purple-400 mb-6">Tiết kiệm 10.5tr</p>
+                    <ul class="space-y-2 text-xs text-slate-300 mb-6 flex-grow">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Mọi quyền lợi Solo · ×5</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Workshop nội bộ team</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Tư vấn workflow agency</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>Hoá đơn VAT</li>
+                    </ul>
+                    <button class="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 rounded-lg transition">Liên hệ</button>
+                </div>
+            </div>
+
+            <!-- Money-back guarantee -->
+            <div class="glass-card rounded-3xl p-8 md:p-12 border-2 border-neon/50 shadow-[0_0_50px_rgba(16,185,129,0.15)] relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-1/2 h-full bg-neon/5 blur-[100px]"></div>
+
+                <div class="grid md:grid-cols-3 gap-8 items-center relative z-10">
+                    <div class="text-center md:col-span-1">
+                        <div class="inline-block w-32 h-32 rounded-full bg-neon/10 border-4 border-neon/30 flex items-center justify-center">
+                            <i class="fa-solid fa-shield-halved text-neon text-6xl"></i>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <p class="text-neon text-xs font-bold uppercase tracking-wider mb-2">Cam Kết Tuyệt Đối</p>
+                        <h3 class="text-3xl md:text-4xl font-bold text-white mb-4">Hoàn 100% Sau 1 Tuần — Không Cần Lý Do</h3>
+                        <p class="text-slate-300 text-lg mb-4">Học hết 3 buổi đầu (1 tuần). Nếu thấy <strong class="text-white">không hiệu quả</strong> — gửi email, hoàn 100% học phí. Không hỏi lý do, không thủ tục.</p>
+                        <p class="text-slate-500 text-sm">Vì sao chấp nhận rủi ro này? Vì giảng viên thẳng thắn nói đây là lần đầu dạy marketer chuyên ngành. Bạn không phải gánh giá cho việc thử nghiệm.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 glass-card rounded-2xl p-8">
+                <h4 class="font-bold text-lg mb-6 text-white text-center"><span>🎁</span> Quà Tặng Cho Mọi Gói · Tổng giá trị 20tr+</h4>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-pink-400 mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">3 tháng dùng CLM miễn phí</strong> (clm.tonytechlab.com)</span></div>
+                    <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-accent mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">Catalog 39 repo open source</strong> file HTML interactive</span></div>
+                    <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-accent mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">Bộ Skill Set Marketing Mẫu</strong> · 5 skill đầu tay làm sẵn</span></div>
+                    <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-accent mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">"Ngữ pháp Vibe Prompting"</strong> · 30+ template</span></div>
+                    <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-purple-400 mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">Mã giảm ClaudeKit Marketing</strong> tại claudekit.cc</span></div>
+                    <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-neon mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">Suất ưu tiên Low Coder 1, 2, 3</strong> giá ưu đãi</span></div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <a href="#" class="inline-block glow-button bg-neon text-dark px-12 py-5 rounded-xl font-extrabold text-xl transition">
+                    GIỮ CHỖ KHOÁ 1 NGAY <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+                <p class="text-xs text-slate-500 mt-3"><i class="fa-solid fa-users"></i> Còn lại 12/20 chỗ · Khai giảng tháng 6/2026</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FAQ -->
+    <!-- ========================================== -->
+    <section class="py-20 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Câu Hỏi Thường Gặp</h2>
+            <div class="space-y-4">
+                <details class="glass-card p-6 rounded-xl group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">Sau khoá tôi tiến hoá đến Level mấy?</h4>
+                        <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 mt-4">Level 2-3 (Intent-Driven Partner + Collaborative Engineer). Bạn có thể mô tả intent → AI sinh code, hiểu code, debug, sửa lỗi xuyên nhiều file. <strong class="text-white">Level 4-5 (Semi-Autonomous + Fully Autonomous) là Target Zone — thuộc lớp Low Coder 2-3</strong>.</p>
+                </details>
+
+                <details class="glass-card p-6 rounded-xl group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">Skill Set khác Vibe Prompt như thế nào?</h4>
+                        <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 mt-4">Vibe Prompt là <em>cách bạn nói chuyện với AI tại 1 thời điểm</em>. Skill là <em>"công thức nấu ăn"</em> đóng gói know-how lâu dài — AI nạp vào là chạy đúng cách bạn muốn, mãi mãi. Sau khoá, bạn có 5+ skill cá nhân = 5+ "nhân viên AI" làm việc thay cho bạn 24/7.</p>
+                </details>
+
+                <details class="glass-card p-6 rounded-xl group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">Vì sao không có n8n trong giáo trình?</h4>
+                        <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 mt-4">Vì n8n là 1 khoá học riêng. Nhồi vào 1 buổi sẽ vừa hời hợt, vừa cắn thời gian các phần khác. Thay vào đó, buổi 10-11 cho bạn <strong class="text-white">vibe code 1 chương trình vừa phải bằng Antigravity</strong> — học toàn bộ vòng đời 1 sản phẩm, có giá trị lâu dài hơn việc học 1 tool cụ thể.</p>
+                </details>
+
+                <details class="glass-card p-6 rounded-xl group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">Khoá có dạy kiến thức Digital Marketing không?</h4>
+                        <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 mt-4">Cố ý <strong class="text-white">không dạy</strong>. Phần kiến thức marketing đã được thầy Hoà dạy ở khoá riêng. Khoá này tập trung 100% vào <strong class="text-white">kỹ năng vibe coding áp dụng cho marketing</strong>. Chưa rõ kiến thức marketing thì học khoá thầy Hoà trước hoặc song song.</p>
+                </details>
+
+                <details class="glass-card p-6 rounded-xl group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">Sau khoá tôi build được SaaS đem bán không?</h4>
+                        <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 mt-4"><strong class="text-warning">Trung thực: Chưa.</strong> Khoá 1 dừng ở Level 2-3 = build tool cá nhân + landing page. SaaS thương mại (database, auth, payment, license) thuộc Level 4 = <strong class="text-white">Vibe Coding For Low Coder 2</strong>. Khoá 1 đặt nền tảng để bạn lên cao hơn.</p>
+                </details>
+
+                <details class="glass-card p-6 rounded-xl group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">CLM dùng 3 tháng xong thì sao?</h4>
+                        <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 mt-4">Sau 3 tháng: (1) Mua tiếp với <strong class="text-white">giá ưu đãi học viên</strong>, hoặc (2) Lên Low Coder 2-3 để <strong class="text-white">tự build sản phẩm tương tự</strong>. CLM cố ý không phải "đồ tặng kèm để xài mãi".</p>
+                </details>
+
+                <details class="glass-card p-6 rounded-xl group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">ClaudeKit Marketing có bắt buộc mua không?</h4>
+                        <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 mt-4">Không. Học viên tự mua tại claudekit.cc nếu muốn (có mã giảm giá riêng). Trong khoá, buổi 6 chỉ <em>tham khảo</em> cấu trúc skill chuyên nghiệp — sau đó bạn vẫn build skill cá nhân của riêng mình. Không có ClaudeKit, khoá vẫn đầy đủ giá trị.</p>
+                </details>
+
+                <details class="glass-card p-6 rounded-xl group">
+                    <summary class="flex items-center justify-between cursor-pointer">
+                        <h4 class="text-lg font-bold text-white">Hoàn tiền 1 tuần thật sao? Có điều kiện ẩn không?</h4>
+                        <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                    </summary>
+                    <p class="text-slate-400 mt-4">Thật. Học hết 3 buổi đầu (~1 tuần), gửi email yêu cầu hoàn tiền — chuyển trả 100% trong 3 ngày làm việc. <strong class="text-white">Không cần lý do</strong>. Vì đây là khoá đầu tiên cho marketer chuyên ngành, rủi ro không phù hợp là có thật, và bạn không gánh.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FINAL CTA -->
+    <!-- ========================================== -->
+    <section class="py-20 bg-gradient-to-b from-dark to-darker">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Lên Level 3 — Hay Mãi Mắc Kẹt Ở Level 1?</h2>
+            <p class="text-slate-400 mb-8">Tháng sau, khi bạn lại phải mua tool mới — học viên khoá này đã có 5 skill marketing riêng và 3 tool tự build.</p>
+            <a href="#action" class="inline-block glow-button bg-neon text-dark px-10 py-4 rounded-xl font-extrabold text-lg transition">
+                Tôi Chọn Tiến Hoá <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+            <p class="text-xs text-slate-500 mt-4"><i class="fa-solid fa-shield-halved"></i> Hoàn 100% sau 1 tuần · Không rủi ro</p>
+        </div>
+    </section>
+
+    <footer class="py-10 bg-darker text-center border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <i class="fa-solid fa-terminal text-neon text-xl"></i>
+                <span class="font-bold text-lg">Vibe<span class="text-neon">Coding</span></span>
+            </div>
+            <p class="text-slate-500 text-sm mb-2">© 2026 Vibe Coding for Digital Marketing · Khoá 1 · Bảo trợ nội dung bởi thầy Hoà</p>
+            <p class="text-slate-600 text-xs">Mindset → Skill Set → Tool Set · Built with <i class="fa-solid fa-heart text-danger"></i> for Vietnamese marketers thoát tà đạo.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

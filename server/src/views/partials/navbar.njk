@@ -1,0 +1,19 @@
+<nav class="fixed w-full z-50 glass-card border-b-0 border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-terminal text-neon text-2xl"></i>
+                {# brand renders as "Vibe[neon]Coding" — color split is structural, not editable content #}
+                <span class="font-bold text-xl tracking-tight">Vibe<span class="text-neon">Coding</span> <span class="text-slate-500 text-sm font-normal hidden md:inline">{{ content['navbar.brand_sub'] }}</span></span>
+            </div>
+            <div class="hidden md:flex space-x-5 text-sm">
+                {% for link in (content['navbar.links'] or []) %}
+                    <a href="{{ link.href }}" class="text-slate-300 hover:text-neon font-medium transition">{{ link.label }}</a>
+                {% endfor %}
+            </div>
+            <div>
+                <a href="{{ content['navbar.cta_href'] }}" class="bg-neon hover:bg-emerald-600 text-dark px-6 py-2 rounded-lg font-bold text-sm transition shadow-[0_0_15px_rgba(16,185,129,0.4)]">{{ content['navbar.cta_label'] }}</a>
+            </div>
+        </div>
+    </div>
+</nav>

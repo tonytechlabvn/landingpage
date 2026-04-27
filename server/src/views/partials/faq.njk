@@ -1,0 +1,82 @@
+<section class="py-20 border-t border-white/5">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">{{ content['faq.headline'] }}</h2>
+        <div class="space-y-4">
+            {% if content['faq.items'] and content['faq.items'].length %}
+            {% for item in content['faq.items'] %}
+            <details class="glass-card p-6 rounded-xl group">
+                <summary class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">{{ item.q }}</h4>
+                    <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                </summary>
+                <p class="text-slate-400 mt-4">{{ item.a | safe }}</p>
+            </details>
+            {% endfor %}
+            {% else %}
+            <details class="glass-card p-6 rounded-xl group">
+                <summary class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">Sau khoá tôi tiến hoá đến Level mấy?</h4>
+                    <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                </summary>
+                <p class="text-slate-400 mt-4">Level 2-3 (Intent-Driven Partner + Collaborative Engineer). Bạn có thể mô tả intent → AI sinh code, hiểu code, debug, sửa lỗi xuyên nhiều file. <strong class="text-white">Level 4-5 (Semi-Autonomous + Fully Autonomous) là Target Zone — thuộc lớp Low Coder 2-3</strong>.</p>
+            </details>
+
+            <details class="glass-card p-6 rounded-xl group">
+                <summary class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">Skill Set khác Vibe Prompt như thế nào?</h4>
+                    <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                </summary>
+                <p class="text-slate-400 mt-4">Vibe Prompt là <em>cách bạn nói chuyện với AI tại 1 thời điểm</em>. Skill là <em>"công thức nấu ăn"</em> đóng gói know-how lâu dài — AI nạp vào là chạy đúng cách bạn muốn, mãi mãi. Sau khoá, bạn có 5+ skill cá nhân = 5+ "nhân viên AI" làm việc thay cho bạn 24/7.</p>
+            </details>
+
+            <details class="glass-card p-6 rounded-xl group">
+                <summary class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">Vì sao không có n8n trong giáo trình?</h4>
+                    <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                </summary>
+                <p class="text-slate-400 mt-4">Vì n8n là 1 khoá học riêng. Nhồi vào 1 buổi sẽ vừa hời hợt, vừa cắn thời gian các phần khác. Thay vào đó, buổi 10-11 cho bạn <strong class="text-white">vibe code 1 chương trình vừa phải bằng Antigravity</strong> — học toàn bộ vòng đời 1 sản phẩm, có giá trị lâu dài hơn việc học 1 tool cụ thể.</p>
+            </details>
+
+            <details class="glass-card p-6 rounded-xl group">
+                <summary class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">Khoá có dạy kiến thức Digital Marketing không?</h4>
+                    <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                </summary>
+                <p class="text-slate-400 mt-4">Cố ý <strong class="text-white">không dạy</strong>. Phần kiến thức marketing đã được thầy Hoà dạy ở khoá riêng. Khoá này tập trung 100% vào <strong class="text-white">kỹ năng vibe coding áp dụng cho marketing</strong>. Chưa rõ kiến thức marketing thì học khoá thầy Hoà trước hoặc song song.</p>
+            </details>
+
+            <details class="glass-card p-6 rounded-xl group">
+                <summary class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">Sau khoá tôi build được SaaS đem bán không?</h4>
+                    <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                </summary>
+                <p class="text-slate-400 mt-4"><strong class="text-warning">Trung thực: Chưa.</strong> Khoá 1 dừng ở Level 2-3 = build tool cá nhân + landing page. SaaS thương mại (database, auth, payment, license) thuộc Level 4 = <strong class="text-white">Vibe Coding For Low Coder 2</strong>. Khoá 1 đặt nền tảng để bạn lên cao hơn.</p>
+            </details>
+
+            <details class="glass-card p-6 rounded-xl group">
+                <summary class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">CLM dùng 3 tháng xong thì sao?</h4>
+                    <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                </summary>
+                <p class="text-slate-400 mt-4">Sau 3 tháng: (1) Mua tiếp với <strong class="text-white">giá ưu đãi học viên</strong>, hoặc (2) Lên Low Coder 2-3 để <strong class="text-white">tự build sản phẩm tương tự</strong>. CLM cố ý không phải "đồ tặng kèm để xài mãi".</p>
+            </details>
+
+            <details class="glass-card p-6 rounded-xl group">
+                <summary class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">ClaudeKit Marketing có bắt buộc mua không?</h4>
+                    <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                </summary>
+                <p class="text-slate-400 mt-4">Không. Học viên tự mua tại claudekit.cc nếu muốn (có mã giảm giá riêng). Trong khoá, buổi 6 chỉ <em>tham khảo</em> cấu trúc skill chuyên nghiệp — sau đó bạn vẫn build skill cá nhân của riêng mình. Không có ClaudeKit, khoá vẫn đầy đủ giá trị.</p>
+            </details>
+
+            <details class="glass-card p-6 rounded-xl group">
+                <summary class="flex items-center justify-between cursor-pointer">
+                    <h4 class="text-lg font-bold text-white">Hoàn tiền 1 tuần thật sao? Có điều kiện ẩn không?</h4>
+                    <i class="fa-solid fa-plus text-neon group-open:rotate-45 transition"></i>
+                </summary>
+                <p class="text-slate-400 mt-4">Thật. Học hết 3 buổi đầu (~1 tuần), gửi email yêu cầu hoàn tiền — chuyển trả 100% trong 3 ngày làm việc. <strong class="text-white">Không cần lý do</strong>. Vì đây là khoá đầu tiên cho marketer chuyên ngành, rủi ro không phù hợp là có thật, và bạn không gánh.</p>
+            </details>
+            {% endif %}
+        </div>
+    </div>
+</section>

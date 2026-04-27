@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ content['seo.title'] | default('Vibe Coding for Digital Marketing') }}</title>
+    <meta name="description" content="{{ content['seo.description'] }}">
+    {# CSP — Tailwind self-hosted, only Cloudflare Turnstile + fonts external. #}
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' challenges.cloudflare.com cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com cdnjs.cloudflare.com; img-src 'self' data: https:; font-src 'self' fonts.gstatic.com cdnjs.cloudflare.com; frame-src challenges.cloudflare.com; connect-src 'self' challenges.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/site.css" rel="stylesheet">
+</head>
+<body class="antialiased selection:bg-neon selection:text-white">
+{% block content %}{% endblock %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

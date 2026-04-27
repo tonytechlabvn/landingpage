@@ -1,0 +1,111 @@
+# Production compose for /opt/tonytechlab/landingpage/
+# Mirrors the sibling-project pattern (cvmaker, clm): own compose,
+# joins external `tony-net`, no host port exposure (Cloudflare Tunnel
+# routes vibecoding.tonytechlab.com → vibecoding.tonytechlab.com:3000).
+#
+# Env injection: we use `env_file: .env.production` to bypass Compose's
+# ${VAR} interpolation entirely. That matters because the bcrypt hash
+# in ADMIN_PASSWORD_HASH contains literal `$` chars (e.g. `$2b$12$...`)
+# which Compose would otherwise treat as variable references.
+volumes:
+  landingpage-pgdata:
+
+networks:
+  tony-net:
+    external: true
+    name: tony-net
+  landingpage-internal:
+
+services:
+  # =========================================
+  # PostgreSQL
+  # =========================================
+  landingpage-db:
+    image: postgres:16-alpine
+    container_name: landingpage-db
+    restart: always
+    env_file:
+      - .env.production
+    environment:
+      POSTGRES_USER: landingpage
+      POSTGRES_DB: landingpage
+      # POSTGRES_PASSWORD comes from .env.production (env_file).
+    volumes:
+      - landingpage-pgdata:/var/lib/postgresql/data
+    networks:
+      - landingpage-internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U landingpage"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  # =========================================
+  # One-shot migrate (Red Team #12).
+  # `restart: "no"` + service_completed_successfully gate on app.
+  # =========================================
+  landingpage-migrate:
+    image: tonytechlab/landingpage:latest
+    container_name: landingpage-migrate
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    # Override ENTRYPOINT so we bypass entrypoint.sh (which runs bootstrap
+    # AFTER migrations are expected to have run). This service exists
+    # specifically to run the migrate step in isolation (Red Team #12).
+    entrypoint: ["/sbin/tini", "--", "node", "dist/scripts/migrate.js"]
+    command: []
+    env_file:
+      - .env.production
+    environment:
+      NODE_ENV: production
+      # DATABASE_URL is provided in .env.production (formed there to avoid
+      # Compose ${VAR} interpolation that conflicts with the literal `$`
+      # characters in ADMIN_PASSWORD_HASH).
+    depends_on:
+      landingpage-db:
+        condition: service_healthy
+    networks:
+      - landingpage-internal
+    restart: "no"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  # =========================================
+  # Fastify app
+  # =========================================
+  landingpage:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    image: tonytechlab/landingpage:latest
+    container_name: vibecoding.tonytechlab.com
+    restart: always
+    depends_on:
+      landingpage-db:
+        condition: service_healthy
+      landingpage-migrate:
+        condition: service_completed_successfully
+    env_file:
+      - .env.production
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      LOG_LEVEL: info
+      # DATABASE_URL provided in .env.production — see migrate-service comment.
+    networks:
+      - tony-net               # CF-Tunnel reaches us by service name
+      - landingpage-internal   # talk to landingpage-db
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,109 @@
+{% extends "admin/layout.njk" %}
+{% block title %}Leads{% endblock %}
+{% block content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold">Leads</h1>
+    <p class="text-xs text-slate-500 mt-1">{{ total }} lead tổng cộng</p>
+  </div>
+  <div class="flex items-center gap-3">
+    <form method="get" action="/admin/leads" class="flex items-center gap-2">
+      <input type="text" name="q" value="{{ search }}" placeholder="Tìm kiếm..."
+        class="bg-darker border border-white/10 rounded-lg px-4 py-2 text-sm text-white focus:border-neon focus:outline-none w-52">
+      <button type="submit"
+        class="px-3 py-2 text-sm bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-colors">
+        Tìm
+      </button>
+    </form>
+    <a href="/admin/leads.csv"
+      class="px-3 py-2 text-sm bg-neon/10 border border-neon/30 text-neon rounded-lg hover:bg-neon/20 transition-colors">
+      <i class="fa-solid fa-download mr-1"></i>CSV
+    </a>
+  </div>
+</div>
+
+{% if items.length === 0 %}
+  <div class="glass-card rounded-xl p-12 text-center text-slate-500">
+    <i class="fa-solid fa-inbox text-3xl mb-3 block"></i>
+    {% if search %}
+      Không tìm thấy lead nào cho "<strong class="text-slate-300">{{ search }}</strong>".
+    {% else %}
+      Chưa có lead nào.
+    {% endif %}
+  </div>
+{% else %}
+  <div class="glass-card rounded-xl overflow-x-auto mb-4">
+    <table class="w-full text-sm min-w-[700px]">
+      <thead>
+        <tr class="border-b border-white/10 text-xs text-slate-400 uppercase tracking-wide">
+          <th class="text-left px-4 py-3">Thời gian</th>
+          <th class="text-left px-4 py-3">Tên</th>
+          <th class="text-left px-4 py-3">Email</th>
+          <th class="text-left px-4 py-3">Điện thoại</th>
+          <th class="text-left px-4 py-3">Gói</th>
+          <th class="text-left px-4 py-3">Nguồn</th>
+          <th class="text-left px-4 py-3 w-24">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr class="border-b border-white/5 hover:bg-white/5 transition-colors" id="lead-{{ item.id }}">
+          <td class="px-4 py-3 text-xs text-slate-400 whitespace-nowrap">
+            {{ item.createdAt | string | truncate(10, true, '') }}
+          </td>
+          <td class="px-4 py-3 font-medium">{{ item.name or '—' }}</td>
+          <td class="px-4 py-3 text-slate-300">{{ item.email or '—' }}</td>
+          <td class="px-4 py-3 text-slate-300">{{ item.phone or '—' }}</td>
+          <td class="px-4 py-3">
+            {% if item.tier %}
+              <span class="pill pill-green text-[10px]"><i class="fa-solid fa-tag"></i> {{ item.tier }}</span>
+            {% else %}
+              <span class="text-slate-600 text-xs">— chưa chọn —</span>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">
+            {% if item.source %}
+              <span class="pill pill-slate text-[10px]">{{ item.source }}</span>
+            {% else %}
+              <span class="text-slate-600">—</span>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">
+            <button
+              hx-delete="/admin/leads/{{ item.id }}"
+              hx-confirm="Xoá lead này?"
+              hx-target="closest tr"
+              hx-swap="outerHTML swap:1s"
+              hx-headers='{"X-CSRF-Token": "{{ csrf }}"}'
+              class="text-xs text-danger hover:text-red-300 transition-colors">
+              Xoá
+            </button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {# Pagination #}
+  {% if totalPages > 1 %}
+  <div class="flex items-center justify-between text-sm">
+    <span class="text-slate-500">Trang {{ page }} / {{ totalPages }}</span>
+    <div class="flex gap-2">
+      {% if page > 1 %}
+        <a href="/admin/leads?page={{ page - 1 }}{% if search %}&q={{ search }}{% endif %}"
+          class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-colors">
+          ← Trước
+        </a>
+      {% endif %}
+      {% if page < totalPages %}
+        <a href="/admin/leads?page={{ page + 1 }}{% if search %}&q={{ search }}{% endif %}"
+          class="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-colors">
+          Tiếp →
+        </a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

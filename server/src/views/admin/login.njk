@@ -1,0 +1,26 @@
+{% extends "admin/layout.njk" %}
+{% block title %}Đăng nhập{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto mt-12 glass-card rounded-2xl p-8">
+  <h1 class="text-2xl font-bold mb-1">Đăng nhập Admin</h1>
+  <p class="text-xs text-slate-500 mb-6">VibeCoding CMS</p>
+  {% if error %}
+    <div class="mb-4 p-3 rounded-lg bg-red-900/40 text-red-200 border border-red-700/50 text-sm">{{ error }}</div>
+  {% endif %}
+  <form method="post" action="/admin/login">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <input type="hidden" name="next" value="{{ next }}">
+    <label class="block mb-3">
+      <span class="text-xs text-slate-400">Tên đăng nhập</span>
+      <input name="username" required autofocus
+        class="mt-1 w-full bg-darker border border-white/10 rounded-lg px-4 py-3 text-white focus:border-neon focus:outline-none">
+    </label>
+    <label class="block mb-6">
+      <span class="text-xs text-slate-400">Mật khẩu</span>
+      <input type="password" name="password" required
+        class="mt-1 w-full bg-darker border border-white/10 rounded-lg px-4 py-3 text-white focus:border-neon focus:outline-none">
+    </label>
+    <button type="submit" class="w-full bg-neon text-dark font-bold py-3 rounded-lg">Đăng nhập</button>
+  </form>
+</div>
+{% endblock %}

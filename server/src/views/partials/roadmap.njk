@@ -1,0 +1,68 @@
+<section id="desire" class="py-24 bg-darker">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <div class="section-tag bg-neon/10 text-neon border border-neon/30 mb-4">
+                <i class="fa-solid {{ content['roadmap.eyebrow_icon'] }}"></i> {{ content['roadmap.eyebrow'] }}
+            </div>
+            <h2 class="text-3xl md:text-5xl font-bold mb-4">{{ content['roadmap.headline_gradient'] }} <span class="gradient-text">{{ content['roadmap.headline_accent'] }}</span></h2>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">{{ content['roadmap.subhead'] }}</p>
+        </div>
+
+        {# color maps phase accent classes — featured phases get glow + badge #}
+        {% set phaseColorMap = {
+            'warning': { border: 'border-l-warning',    numBg: 'bg-warning/20 border border-warning/30',    numText: 'text-warning',    eyebrow: 'text-warning',    divider: 'border-warning/30', mono: 'text-warning'    },
+            'neon':    { border: 'border-l-neon',       numBg: 'bg-neon/20 border border-neon/30',          numText: 'text-neon',       eyebrow: 'text-neon',       divider: 'border-neon/30',    mono: 'text-neon'       },
+            'accent':  { border: 'border-l-accent',     numBg: 'bg-accent/20 border border-accent/30',      numText: 'text-accent',     eyebrow: 'text-accent',     divider: 'border-accent/30',  mono: 'text-accent'     },
+            'pink':    { border: 'border-l-pink-500',   numBg: 'bg-pink-500/20 border border-pink-500/30',  numText: 'text-pink-400',   eyebrow: 'text-pink-400',   divider: 'border-pink-500/30', mono: 'text-pink-400'  }
+        } %}
+
+        <div class="grid lg:grid-cols-2 gap-6">
+            {% for phase in (content['roadmap.phases'] or []) %}
+                {% set p = phaseColorMap[phase.color] or phaseColorMap['warning'] %}
+                {% if phase.featured %}
+                    <div class="glass-card rounded-2xl p-8 border-l-4 {{ p.border }} relative shadow-[0_0_40px_rgba(16,185,129,0.15)]">
+                        <div class="absolute -top-3 right-6 bg-neon text-dark text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">{{ phase.featured_badge }}</div>
+                {% else %}
+                    <div class="glass-card rounded-2xl p-8 border-l-4 {{ p.border }}">
+                {% endif %}
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 {{ p.numBg }} rounded-lg flex items-center justify-center {{ p.numText }} font-bold text-xl">{{ phase.phase_n }}</div>
+                            <div>
+                                <p class="text-xs {{ p.eyebrow }} font-bold uppercase tracking-wider">Phase {{ phase.phase_n }} · {{ phase.phase_sub }}</p>
+                                <h3 class="font-bold text-white text-xl">{{ phase.title }}</h3>
+                            </div>
+                        </div>
+                        <p class="text-xs {{ p.mono }} font-mono mb-4">{{ phase.sessions_label }}</p>
+                        <ul class="space-y-3 text-sm">
+                            {% for session in (phase.sessions or []) %}
+                                <li class="border-l-2 {{ p.divider }} pl-3">
+                                    <p class="font-bold text-slate-200">{{ session.title }}</p>
+                                    <p class="text-slate-500 text-xs">{{ session.description }}</p>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+            {% endfor %}
+        </div>
+
+        <!-- Outcome box -->
+        <div class="mt-12 glass-card rounded-2xl p-8 border border-neon/30">
+            <div class="grid md:grid-cols-4 gap-6 text-center">
+                {% for outcome in (content['roadmap.outcomes'] or []) %}
+                    <div>
+                        <div class="text-3xl font-extrabold gradient-text">{{ outcome.value }}</div>
+                        <p class="text-sm text-slate-400 mt-1">{{ outcome.label }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Honest expectation note -->
+        <div class="mt-8 glass-card rounded-2xl p-6 border border-warning/30 max-w-4xl mx-auto">
+            <p class="text-slate-300 text-sm">
+                <i class="fa-solid fa-circle-info text-warning mr-2"></i>
+                {{ content['roadmap.honest_note'] | safe }}
+            </p>
+        </div>
+    </div>
+</section>

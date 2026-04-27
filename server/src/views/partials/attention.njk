@@ -1,0 +1,38 @@
+<section class="py-20 bg-darker relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <div class="section-tag bg-danger/10 text-danger border border-danger/30 mb-4">
+                <i class="fa-solid {{ content['attention.eyebrow_icon'] }}"></i> {{ content['attention.eyebrow'] }}
+            </div>
+            <h2 class="text-3xl md:text-5xl font-bold mb-4">{{ content['attention.headline'] }} <span class="gradient-text-danger">{{ content['attention.headline_accent'] }}</span></h2>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">{{ content['attention.subhead'] | safe }}</p>
+        </div>
+
+        <div class="max-w-5xl mx-auto mb-12">
+            {# cycle_steps: array of {icon, label, color} — color 'danger'|'orange' maps to Tailwind classes #}
+            {% set colorMap = { 'danger': { bg: 'bg-danger/20', text: 'text-danger' }, 'orange': { bg: 'bg-orange-500/20', text: 'text-orange-500' } } %}
+            <div class="grid md:grid-cols-5 gap-3 items-center">
+                {% for step in (content['attention.cycle_steps'] or []) %}
+                    {% set c = colorMap[step.color] or colorMap['danger'] %}
+                    <div class="glass-card p-5 rounded-xl text-center">
+                        <div class="w-12 h-12 mx-auto {{ c.bg }} rounded-full flex items-center justify-center {{ c.text }} text-xl mb-3"><i class="fa-solid {{ step.icon }}"></i></div>
+                        <p class="text-sm font-bold text-white">{{ step.label }}</p>
+                    </div>
+                    {% if not loop.last %}
+                        <div class="text-center text-danger text-2xl"><i class="fa-solid fa-arrow-right hidden md:block"></i><i class="fa-solid fa-arrow-down md:hidden"></i></div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <div class="text-center mt-4">
+                <i class="fa-solid fa-rotate text-danger text-2xl animate-spin" style="animation-duration:8s"></i>
+                <p class="text-slate-500 text-xs mt-1">{{ content['attention.cycle_note'] }}</p>
+            </div>
+        </div>
+
+        <div class="max-w-3xl mx-auto text-center">
+            <p class="text-2xl md:text-3xl font-bold text-white leading-tight">
+                {{ content['attention.footer_line'] | safe }}
+            </p>
+        </div>
+    </div>
+</section>

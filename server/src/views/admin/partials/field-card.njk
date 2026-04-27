@@ -1,0 +1,50 @@
+{# Renders one editable content key. `field` provides:
+   key, label, help, kind, schema, value, isHtml, csrf #}
+<form class="content-field" data-key="{{ field.key }}" data-kind="{{ field.kind }}"
+      hx-patch="/admin/content/{{ field.key }}"
+      hx-target="this" hx-swap="outerHTML"
+      hx-include="this">
+  <input type="hidden" name="_csrf" value="{{ csrf }}">
+
+  <div class="flex items-start justify-between gap-4 mb-2">
+    <div class="flex-1">
+      <label class="block text-sm font-bold text-white">
+        {{ field.label }}
+        {% if field.isHtml %}<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 align-middle">HTML</span>{% endif %}
+        {% if field.kind === 'list-object' or field.kind === 'list-string' %}<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 align-middle">danh sách</span>{% endif %}
+      </label>
+      {% if field.help %}<p class="text-xs text-slate-500 mt-0.5">{{ field.help }}</p>{% endif %}
+      <code class="text-[10px] text-slate-600 block mt-0.5">{{ field.key }}</code>
+    </div>
+    {% if field.flash === 'saved' %}
+      <span class="text-xs text-green-400 whitespace-nowrap"><i class="fa-solid fa-check"></i> Đã lưu</span>
+    {% endif %}
+  </div>
+
+  {# Dispatch by kind #}
+  {% if field.kind === 'text' %}
+    {% include "admin/partials/field-input-text.njk" %}
+  {% elif field.kind === 'textarea' %}
+    {% include "admin/partials/field-input-textarea.njk" %}
+  {% elif field.kind === 'html' %}
+    {% include "admin/partials/field-input-textarea.njk" %}
+  {% elif field.kind === 'select' %}
+    {% include "admin/partials/field-input-select.njk" %}
+  {% elif field.kind === 'boolean' %}
+    {% include "admin/partials/field-input-boolean.njk" %}
+  {% elif field.kind === 'list-string' %}
+    {% include "admin/partials/field-input-list-string.njk" %}
+  {% elif field.kind === 'list-object' %}
+    {% include "admin/partials/field-input-list-object.njk" %}
+  {% else %}
+    {% include "admin/partials/field-input-textarea.njk" %}
+  {% endif %}
+
+  <div class="flex items-center gap-3 mt-3">
+    <button type="submit"
+      class="text-xs px-4 py-2 bg-neon/15 border border-neon/40 text-neon rounded-lg hover:bg-neon/25 transition font-bold">
+      <i class="fa-solid fa-floppy-disk mr-1"></i> Lưu
+    </button>
+    <span class="text-xs text-slate-500 cms-status hidden"></span>
+  </div>
+</form>

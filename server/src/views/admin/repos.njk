@@ -1,0 +1,142 @@
+{% extends "admin/layout.njk" %}
+{% block title %}Repositories{% endblock %}
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-bold">Repositories</h1>
+  <p class="text-xs text-slate-500 mt-1">Quản lý danh sách GitHub repositories</p>
+</div>
+
+{# Add repo form #}
+<div class="glass-card rounded-xl p-5 mb-6">
+  <h2 class="text-sm font-semibold text-slate-300 mb-4">Thêm repository</h2>
+  <form method="post" action="/admin/repos" class="flex flex-wrap gap-3 items-end">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <label class="flex flex-col gap-1">
+      <span class="text-xs text-slate-400">Owner</span>
+      <input type="text" name="owner" required placeholder="vd: facebook"
+        class="bg-darker border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-neon focus:outline-none w-36">
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs text-slate-400">Repo name</span>
+      <input type="text" name="name" required placeholder="vd: react"
+        class="bg-darker border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-neon focus:outline-none w-40">
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs text-slate-400">Category</span>
+      <input type="text" name="category" required placeholder="vd: frontend"
+        class="bg-darker border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-neon focus:outline-none w-32">
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs text-slate-400">Difficulty</span>
+      <select name="difficulty"
+        class="bg-darker border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-neon focus:outline-none">
+        <option value="beginner">Beginner</option>
+        <option value="medium" selected>Medium</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs text-slate-400">Thứ tự</span>
+      <input type="number" name="display_order" value="0" min="0"
+        class="bg-darker border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-neon focus:outline-none w-20">
+    </label>
+    <button type="submit"
+      class="px-4 py-2 text-sm bg-neon/10 border border-neon/30 text-neon rounded-lg hover:bg-neon/20 transition-colors">
+      <i class="fa-solid fa-plus mr-1"></i>Thêm
+    </button>
+  </form>
+</div>
+
+{% if items.length === 0 %}
+  <div class="glass-card rounded-xl p-12 text-center text-slate-500">
+    <i class="fa-brands fa-github text-3xl mb-3 block"></i>
+    Chưa có repository nào.
+  </div>
+{% else %}
+  <div class="glass-card rounded-xl overflow-x-auto">
+    <table class="w-full text-sm min-w-[900px]">
+      <thead>
+        <tr class="border-b border-white/10 text-xs text-slate-400 uppercase tracking-wide">
+          <th class="text-left px-4 py-3">Owner / Repo</th>
+          <th class="text-left px-4 py-3 w-28">Category</th>
+          <th class="text-left px-4 py-3 w-24">Difficulty</th>
+          <th class="text-left px-4 py-3 w-16">Stars</th>
+          <th class="text-left px-4 py-3 w-32">Đồng bộ cuối</th>
+          <th class="text-left px-4 py-3 w-20">Thứ tự</th>
+          <th class="text-left px-4 py-3 w-36">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr class="border-b border-white/5 hover:bg-white/5 transition-colors" id="repo-{{ item.id }}">
+          <td class="px-4 py-3">
+            <a href="https://github.com/{{ item.owner }}/{{ item.name }}" target="_blank" rel="noopener"
+              class="font-medium hover:text-neon transition-colors">
+              {{ item.owner }}/<strong>{{ item.name }}</strong>
+            </a>
+            {% if item.archived %}
+              <span class="pill pill-pink ml-1 text-[10px]">Archived</span>
+            {% endif %}
+            {% if item.description %}
+              <p class="text-xs text-slate-500 mt-0.5 truncate max-w-xs">{{ item.description }}</p>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">
+            <span class="pill pill-blue text-[10px]">{{ item.category }}</span>
+          </td>
+          <td class="px-4 py-3">
+            {% if item.difficulty === 'beginner' %}
+              <span class="pill pill-green text-[10px]">{{ item.difficulty }}</span>
+            {% elif item.difficulty === 'advanced' %}
+              <span class="pill pill-pink text-[10px]">{{ item.difficulty }}</span>
+            {% else %}
+              <span class="pill pill-yellow text-[10px]">{{ item.difficulty }}</span>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3 text-slate-300">
+            {% if item.stars != null %}{{ item.stars }}{% else %}—{% endif %}
+          </td>
+          <td class="px-4 py-3 text-xs text-slate-400">
+            {% if item.lastSyncedAt %}
+              {{ item.lastSyncedAt | string | truncate(10, true, '') }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">
+            <input type="number"
+              value="{{ item.displayOrder }}"
+              min="0"
+              hx-patch="/admin/repos/{{ item.id }}"
+              hx-trigger="change"
+              hx-vals='{"_csrf": "{{ csrf }}"}'
+              name="display_order"
+              class="w-16 bg-darker border border-white/10 rounded-lg px-2 py-1 text-sm text-white focus:border-neon focus:outline-none text-center">
+          </td>
+          <td class="px-4 py-3">
+            <div class="flex items-center gap-2">
+              <button
+                hx-post="/admin/repos/{{ item.id }}/resync"
+                hx-confirm="Đồng bộ lại repo này?"
+                hx-vals='{"_csrf": "{{ csrf }}"}'
+                class="text-xs text-neon hover:text-neon/70 transition-colors" title="Đồng bộ">
+                <i class="fa-solid fa-rotate"></i>
+              </button>
+              <button
+                hx-delete="/admin/repos/{{ item.id }}"
+                hx-confirm="Xoá repository này?"
+                hx-target="closest tr"
+                hx-swap="outerHTML swap:1s"
+                hx-vals='{"_csrf": "{{ csrf }}"}'
+                class="text-xs text-danger hover:text-red-300 transition-colors" title="Xoá">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "admin/layout.njk" %}
+{% block title %}Thống kê{% endblock %}
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-bold">Thống kê</h1>
+  <p class="text-xs text-slate-500 mt-1">Chỉnh sửa trực tiếp các số liệu thống kê</p>
+</div>
+
+{# Add stat form #}
+<div class="glass-card rounded-xl p-5 mb-6 max-w-lg">
+  <h2 class="text-sm font-semibold text-slate-300 mb-4">Thêm thống kê mới</h2>
+  <form method="post" action="/admin/stats" class="flex flex-wrap gap-3">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <input type="text" name="key" placeholder="Tên key (vd: projects_done)" required
+      class="flex-1 min-w-0 bg-darker border border-white/10 rounded-lg px-4 py-2 text-sm text-white focus:border-neon focus:outline-none">
+    <input type="number" name="value" placeholder="Giá trị" required
+      class="w-32 bg-darker border border-white/10 rounded-lg px-4 py-2 text-sm text-white focus:border-neon focus:outline-none">
+    <button type="submit"
+      class="px-4 py-2 text-sm bg-neon/10 border border-neon/30 text-neon rounded-lg hover:bg-neon/20 transition-colors">
+      Thêm
+    </button>
+  </form>
+</div>
+
+{% if items.length === 0 %}
+  <div class="glass-card rounded-xl p-12 text-center text-slate-500">
+    <i class="fa-solid fa-chart-bar text-3xl mb-3 block"></i>
+    Chưa có thống kê nào.
+  </div>
+{% else %}
+  <div class="glass-card rounded-xl overflow-hidden">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="border-b border-white/10 text-xs text-slate-400 uppercase tracking-wide">
+          <th class="text-left px-4 py-3 w-56">Key</th>
+          <th class="text-left px-4 py-3 w-40">Giá trị</th>
+          <th class="text-left px-4 py-3 w-32">Override</th>
+          <th class="text-left px-4 py-3">Cập nhật lúc</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+          <td class="px-4 py-3">
+            <code class="text-xs text-neon/80">{{ item.key }}</code>
+          </td>
+          <td class="px-4 py-3">
+            <input
+              type="number"
+              name="value"
+              value="{{ item.value }}"
+              hx-patch="/admin/stats/{{ item.key }}"
+              hx-trigger="change"
+              hx-include="this,[name='_csrf']"
+              class="w-full bg-darker border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white focus:border-neon focus:outline-none">
+            <input type="hidden" name="_csrf" value="{{ csrf }}">
+          </td>
+          <td class="px-4 py-3">
+            {% if item.manualOverride %}
+              <span class="pill pill-yellow text-[10px]">Manual</span>
+            {% else %}
+              <span class="pill pill-slate text-[10px]">Auto</span>
+            {% endif %}
+          </td>
+          <td class="px-4 py-3 text-xs text-slate-400">
+            {% if item.updatedAt %}
+              {{ item.updatedAt | string | truncate(19, true, '') | replace("T", " ") }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,65 @@
+<section id="toolset" class="py-24 bg-darker">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <div class="section-tag bg-blue-500/10 text-blue-400 border border-blue-500/30 mb-4">
+                <i class="fa-solid {{ content['toolset.eyebrow_icon'] }}"></i> {{ content['toolset.eyebrow'] }}
+            </div>
+            <h2 class="text-3xl md:text-5xl font-bold mb-4">{{ content['toolset.headline'] }} <span class="text-slate-500">+</span> <span class="gradient-text">{{ content['toolset.headline_accent'] }}</span></h2>
+            <p class="text-slate-400 text-lg max-w-3xl mx-auto">{{ content['toolset.subhead'] | safe }}</p>
+        </div>
+
+        <!-- Google stack -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+            {% for tool in (content['toolset.google_stack'] or []) %}
+                <div class="glass-card rounded-xl p-5 hover:border-blue-500/50 transition">
+                    <div class="text-3xl mb-3"><i class="fa-solid {{ tool.icon }} text-blue-400"></i></div>
+                    <h4 class="font-bold text-white text-sm mb-1">{{ tool.title }}</h4>
+                    <p class="text-xs text-slate-500">{{ tool.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- 5-step methodology -->
+        <div class="glass-card rounded-2xl p-8 mb-10 border border-accent/30">
+            <p class="text-center text-accent text-xs font-bold uppercase tracking-wider mb-6">{{ content['toolset.method_label'] }}</p>
+            <div class="grid md:grid-cols-5 gap-4 items-center">
+                {% for step in (content['toolset.method_steps'] or []) %}
+                    <div class="text-center">
+                        {% if step.highlight %}
+                            <div class="w-12 h-12 mx-auto bg-neon/20 border-2 border-neon rounded-full flex items-center justify-center font-bold text-neon">{{ step.n }}</div>
+                            <p class="text-xs text-neon mt-2 font-bold">{{ step.label }}</p>
+                        {% else %}
+                            <div class="w-12 h-12 mx-auto bg-slate-700 rounded-full flex items-center justify-center font-bold text-slate-200">{{ step.n }}</div>
+                            <p class="text-xs text-slate-300 mt-2 font-bold">{{ step.label }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Repo cards -->
+        {% set repoPillMap = { 'blue': 'pill-blue', 'purple': 'pill-purple' } %}
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+            {% for repo in (content['toolset.repos'] or []) %}
+                <div class="glass-card rounded-2xl p-5 hover:border-neon/50 transition">
+                    <div class="flex items-start justify-between mb-2">
+                        <h3 class="text-base font-bold text-white">{{ repo.title }}</h3>
+                        <span class="pill {{ repoPillMap[repo.pill_color] or 'pill-blue' }} text-[10px]">#{{ repo.n }}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-mono mb-2">{{ repo.meta }}</p>
+                    <p class="text-xs text-slate-400">{{ repo.description }}</p>
+                </div>
+            {% endfor %}
+            <div class="glass-card rounded-2xl p-5 border-dashed border-slate-700">
+                <div class="text-center pt-2">
+                    <i class="fa-solid fa-infinity text-2xl text-slate-600 mb-1"></i>
+                    <p class="font-bold text-slate-400 text-sm">{{ content['toolset.repos_extra_label'] }}</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center text-slate-500 text-xs">
+            <i class="fa-solid fa-circle-info mr-1"></i> {{ content['toolset.footer_note'] }}
+        </p>
+    </div>
+</section>

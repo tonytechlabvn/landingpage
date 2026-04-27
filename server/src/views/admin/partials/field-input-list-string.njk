@@ -1,0 +1,9 @@
+{# array of strings rendered as multi-line textarea: 1 line = 1 item #}
+{% set joined = (field.value or []) | join('\n') %}
+<textarea
+  data-cms-input
+  data-cms-list="string"
+  rows="{{ (field.value | length or 3) + 1 }}"
+  placeholder="Mỗi dòng một mục..."
+  class="w-full bg-darker border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:border-neon focus:outline-none resize-y leading-relaxed">{{ joined }}</textarea>
+<p class="text-[11px] text-slate-500 mt-1"><i class="fa-solid fa-circle-info"></i> Mỗi dòng = 1 mục. Dòng trống sẽ bị loại bỏ.</p>

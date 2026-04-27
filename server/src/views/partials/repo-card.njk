@@ -1,0 +1,24 @@
+<a href="https://github.com/{{ repo.owner }}/{{ repo.name }}" target="_blank" rel="noopener"
+   class="glass-card rounded-2xl p-5 hover:border-neon/50 transition block">
+  <div class="flex items-start justify-between mb-2 gap-2">
+    <h3 class="text-base font-bold text-white">{{ repo.name }}</h3>
+    {% set diffClass = 'pill-slate' %}
+    {% if repo.difficulty === 'easy' %}{% set diffClass = 'pill-green' %}{% endif %}
+    {% if repo.difficulty === 'medium' %}{% set diffClass = 'pill-yellow' %}{% endif %}
+    {% if repo.difficulty === 'hard' %}{% set diffClass = 'pill-pink' %}{% endif %}
+    <span class="pill {{ diffClass }} text-[10px]">{{ repo.difficulty }}</span>
+  </div>
+  <p class="text-xs text-slate-500 font-mono mb-2">
+    {{ repo.owner }}
+    {% if repo.stars %}· {{ repo.stars }} ⭐{% endif %}
+    {% if repo.license %}· {{ repo.license }}{% endif %}
+  </p>
+  <p class="text-xs text-slate-400 line-clamp-3">
+    {% if repo.description %}{{ repo.description }}{% else %}<span class="italic text-slate-600">Đang đồng bộ mô tả...</span>{% endif %}
+  </p>
+  {% if repo.lastPushedAt %}
+    <p class="text-[10px] text-slate-600 mt-3">
+      <i class="fa-solid fa-code-commit mr-1"></i> push {{ repo.lastPushedAt | string | truncate(10, true, '') }}
+    </p>
+  {% endif %}
+</a>

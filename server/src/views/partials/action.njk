@@ -1,0 +1,152 @@
+<section id="action" class="py-24 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-dark to-slate-900 -z-10"></div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1/2 bg-neon/10 blur-[150px] -z-10"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <div class="section-tag bg-neon/10 text-neon border border-neon/30 mb-6 mx-auto">
+                <i class="fa-solid fa-fire"></i> Khai Giảng Khoá 1 · 2026
+            </div>
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">{{ content['pricing.headline'] }}</h2>
+            <p class="text-xl text-slate-400">{{ content['pricing.subhead'] }}</p>
+        </div>
+
+        {# Pricing tiers — driven by content['pricing.tiers'] (editable in /admin/content).
+           `style` per tier maps to a (card border, eyebrow color, price color, cta classes) preset. #}
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            {% for tier in (content['pricing.tiers'] or []) %}
+                {% set styleSet = {
+                    'default':   { card: '',                         eyebrow: 'text-slate-400', price: 'text-white', cta: 'bg-white/5 hover:bg-white/10 text-white border border-white/10' },
+                    'accent':    { card: 'border border-accent/30',  eyebrow: 'text-accent',    price: 'text-white', cta: 'bg-accent hover:bg-blue-600 text-white' },
+                    'highlight': { card: 'border-2 border-neon',     eyebrow: 'text-neon',      price: 'text-neon',  cta: 'glow-button bg-neon text-dark font-extrabold' },
+                    'purple':    { card: 'border border-purple-500/30', eyebrow: 'text-purple-400', price: 'text-white', cta: 'bg-purple-500 hover:bg-purple-600 text-white' }
+                } %}
+                {% set s = styleSet[tier.style] or styleSet['default'] %}
+                <div class="tier-card glass-card rounded-2xl p-6 flex flex-col relative transition {{ s.card }}"
+                  data-tier-name="{{ tier.name }}"
+                  data-tier-price="{{ tier.price }}">
+                    {% if tier.badge %}
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-neon text-dark text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">{{ tier.badge }}</div>
+                    {% endif %}
+                    {% if tier.eyebrow %}<p class="text-xs uppercase font-bold tracking-wider mb-2 {{ s.eyebrow }}">{{ tier.eyebrow }}</p>{% endif %}
+                    <h3 class="text-xl font-bold text-white mb-2">{{ tier.name }}</h3>
+                    {% if tier.description %}<p class="text-slate-500 text-sm mb-6">{{ tier.description }}</p>{% endif %}
+                    <p class="text-3xl font-extrabold mb-1 {{ s.price }}">{{ tier.price }}</p>
+                    {% if tier.savings %}
+                        {% if tier.savings_strike %}
+                            <p class="text-xs text-slate-500 line-through mb-6">{{ tier.savings }}</p>
+                        {% else %}
+                            <p class="text-xs text-neon mb-6">{{ tier.savings }}</p>
+                        {% endif %}
+                    {% endif %}
+                    <ul class="space-y-2 text-xs text-slate-300 mb-6 flex-grow">
+                        {% for item in (tier.includes or []) %}
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                    <a href="#register-form" class="register-cta w-full font-bold py-3 rounded-lg transition text-center block {{ s.cta }}">{{ tier.cta_label or 'Chọn gói' }}</a>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Registration form -->
+        <div class="max-w-2xl mx-auto mb-12">
+            <div class="glass-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-white mb-2">{{ content['form.headline'] }}</h3>
+                <p class="text-slate-400 text-sm mb-6">{{ content['form.subhead'] }}</p>
+                <form id="register-form" novalidate>
+                    <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+                    <input type="hidden" name="loaded_at" id="form-loaded-at">
+                    <input type="hidden" name="tier" id="form-tier" value="">
+
+                    <!-- Selected tier banner — populated by landing.js when a "Chọn gói" button is clicked -->
+                    <div id="selected-tier-banner" class="hidden mb-5 p-4 rounded-xl border border-neon/40 bg-neon/5 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-neon/20 border border-neon/40 flex items-center justify-center">
+                                <i class="fa-solid fa-check text-neon"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-neon font-bold uppercase tracking-wider">Gói đã chọn</p>
+                                <p class="font-bold text-white text-base"><span id="selected-tier-name">—</span> <span class="text-slate-500 text-sm font-normal" id="selected-tier-price"></span></p>
+                            </div>
+                        </div>
+                        <button type="button" id="clear-tier" class="text-xs text-slate-400 hover:text-white underline">Đổi gói</button>
+                    </div>
+                    <p id="tier-hint" class="mb-5 text-xs text-warning/80"><i class="fa-solid fa-circle-info"></i> Bạn chưa chọn gói — bấm "Chọn gói" ở phía trên hoặc gửi form (sẽ ghi nhận là chưa chọn).</p>
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <label class="block">
+                            <span class="text-xs text-slate-400">{{ content['form.field_name'] }}</span>
+                            <input name="name" required minlength="2" maxlength="100"
+                                class="mt-1 w-full bg-darker border border-white/10 rounded-lg px-4 py-3 text-white focus:border-neon focus:outline-none">
+                        </label>
+                        <label class="block">
+                            <span class="text-xs text-slate-400">{{ content['form.field_email'] }}</span>
+                            <input type="email" name="email" required maxlength="200"
+                                class="mt-1 w-full bg-darker border border-white/10 rounded-lg px-4 py-3 text-white focus:border-neon focus:outline-none">
+                        </label>
+                    </div>
+                    <label class="block mb-4">
+                        <span class="text-xs text-slate-400">{{ content['form.field_phone'] }}</span>
+                        <input name="phone" required minlength="8" maxlength="20"
+                            class="mt-1 w-full bg-darker border border-white/10 rounded-lg px-4 py-3 text-white focus:border-neon focus:outline-none">
+                    </label>
+                    <label class="block mb-4">
+                        <span class="text-xs text-slate-400">{{ content['form.field_message'] }}</span>
+                        <textarea name="message" maxlength="2000" rows="3"
+                            class="mt-1 w-full bg-darker border border-white/10 rounded-lg px-4 py-3 text-white focus:border-neon focus:outline-none"></textarea>
+                    </label>
+                    {% if env.TURNSTILE_SITE_KEY %}
+                    <div class="cf-turnstile mb-4" data-sitekey="{{ env.TURNSTILE_SITE_KEY }}"></div>
+                    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                    {% endif %}
+                    <button type="submit" id="register-submit"
+                        class="w-full glow-button bg-neon text-dark font-extrabold py-4 rounded-lg transition">
+                        {{ content['form.submit_label'] }}
+                    </button>
+                    <div id="register-status" class="mt-4 hidden"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Money-back guarantee -->
+        <div class="glass-card rounded-3xl p-8 md:p-12 border-2 border-neon/50 shadow-[0_0_50px_rgba(16,185,129,0.15)] relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-1/2 h-full bg-neon/5 blur-[100px]"></div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-center relative z-10">
+                <div class="text-center md:col-span-1">
+                    <div class="inline-block w-32 h-32 rounded-full bg-neon/10 border-4 border-neon/30 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-neon text-6xl"></i>
+                    </div>
+                </div>
+                <div class="md:col-span-2">
+                    <p class="text-neon text-xs font-bold uppercase tracking-wider mb-2">Cam Kết Tuyệt Đối</p>
+                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-4">Hoàn 100% Sau 1 Tuần — Không Cần Lý Do</h3>
+                    <p class="text-slate-300 text-lg mb-4">Học hết 3 buổi đầu (1 tuần). Nếu thấy <strong class="text-white">không hiệu quả</strong> — gửi email, hoàn 100% học phí. Không hỏi lý do, không thủ tục.</p>
+                    <p class="text-slate-500 text-sm">Vì sao chấp nhận rủi ro này? Vì giảng viên thẳng thắn nói đây là lần đầu dạy marketer chuyên ngành. Bạn không phải gánh giá cho việc thử nghiệm.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 glass-card rounded-2xl p-8">
+            <h4 class="font-bold text-lg mb-6 text-white text-center"><span>🎁</span> Quà Tặng Cho Mọi Gói · Tổng giá trị 20tr+</h4>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-pink-400 mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">3 tháng dùng CLM miễn phí</strong> (clm.tonytechlab.com)</span></div>
+                <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-accent mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">Catalog 39 repo open source</strong> file HTML interactive</span></div>
+                <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-accent mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">Bộ Skill Set Marketing Mẫu</strong> · 5 skill đầu tay làm sẵn</span></div>
+                <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-accent mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">"Ngữ pháp Vibe Prompting"</strong> · 30+ template</span></div>
+                <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-purple-400 mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">Mã giảm ClaudeKit Marketing</strong> tại claudekit.cc</span></div>
+                <div class="flex items-start gap-3"><i class="fa-solid fa-gift text-neon mt-1"></i><span class="text-sm text-slate-300"><strong class="text-white">Suất ưu tiên Low Coder 1, 2, 3</strong> giá ưu đãi</span></div>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="#register-form" id="register-cta" class="inline-block glow-button bg-neon text-dark px-12 py-5 rounded-xl font-extrabold text-xl transition">
+                GIỮ CHỖ KHOÁ 1 NGAY <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+            <p class="text-xs text-slate-500 mt-3">
+                <i class="fa-solid fa-users"></i>
+                Còn lại <span data-stat="seats_remaining">—</span>/<span data-stat="seats_total">—</span> chỗ · Khai giảng tháng 6/2026
+            </p>
+        </div>
+    </div>
+</section>

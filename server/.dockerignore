@@ -1,0 +1,17 @@
+node_modules
+dist
+.env
+.env.*
+.git
+.gitignore
+.DS_Store
+npm-debug.log
+*.tsbuildinfo
+coverage
+.nyc_output
+README.md
+*.md
+plans
+docs
+dev-compose.yml
+public/css/site.css

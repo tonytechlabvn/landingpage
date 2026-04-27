@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40+ Open Source Repos cho Vibe Coding × Digital Marketing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0B1120',
+                        darker: '#060913',
+                        neon: '#10B981',
+                        accent: '#3B82F6',
+                        danger: '#EF4444',
+                        warning: '#F59E0B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0B1120; color: #F8FAFC; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #10B981 0%, #3B82F6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-text-purple {
+            background: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .repo-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all .25s ease;
+        }
+        .repo-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.15);
+        }
+
+        .glow-button { position: relative; }
+        .glow-button::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #10B981, #3B82F6, #10B981);
+            z-index: -1;
+            border-radius: 0.6rem;
+            filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .glow-button:hover::before { opacity: 1; }
+
+        /* License pills */
+        .pill { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .55rem; border-radius: 999px; font-size: .7rem; font-weight: 600; }
+        .pill-green { background: rgba(16,185,129,.15); color: #10B981; border: 1px solid rgba(16,185,129,.3); }
+        .pill-yellow { background: rgba(245,158,11,.15); color: #F59E0B; border: 1px solid rgba(245,158,11,.3); }
+        .pill-red { background: rgba(239,68,68,.15); color: #EF4444; border: 1px solid rgba(239,68,68,.3); }
+        .pill-blue { background: rgba(59,130,246,.15); color: #3B82F6; border: 1px solid rgba(59,130,246,.3); }
+        .pill-slate { background: rgba(148,163,184,.15); color: #CBD5E1; border: 1px solid rgba(148,163,184,.3); }
+        .pill-purple { background: rgba(168,85,247,.15); color: #A855F7; border: 1px solid rgba(168,85,247,.3); }
+
+        /* Difficulty bar */
+        .diff-easy { color: #10B981; }
+        .diff-medium { color: #F59E0B; }
+        .diff-hard { color: #EF4444; }
+
+        /* Code block */
+        .code-block {
+            background: #060913;
+            border: 1px solid rgba(255,255,255,.08);
+            font-family: 'Fira Code', monospace;
+            font-size: .85rem;
+        }
+
+        /* Section divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.15), transparent);
+            margin: 0 auto;
+            width: 60%;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neon selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-card border-b-0 border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-terminal text-neon text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight">Vibe<span class="text-neon">Coding</span> <span class="text-slate-500 font-normal text-sm hidden md:inline">/ Repo Catalog</span></span>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm">
+                    <a href="#scraping" class="text-slate-300 hover:text-neon font-medium transition">Scraping</a>
+                    <a href="#content" class="text-slate-300 hover:text-neon font-medium transition">Content & SEO</a>
+                    <a href="#media" class="text-slate-300 hover:text-neon font-medium transition">Video & Media</a>
+                    <a href="#automation" class="text-slate-300 hover:text-neon font-medium transition">Automation</a>
+                    <a href="#stack" class="text-slate-300 hover:text-neon font-medium transition">Stack đề xuất</a>
+                </div>
+                <div>
+                    <a href="#stack" class="bg-neon hover:bg-emerald-600 text-dark px-5 py-2 rounded-lg font-bold text-sm transition shadow-[0_0_15px_rgba(16,185,129,0.4)]">Lấy Stack</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="pt-32 pb-16 relative overflow-hidden">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-neon/20 rounded-full blur-[120px] -z-10"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full blur-[120px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neon/30 bg-neon/10 text-neon text-sm font-semibold mb-6">
+                <i class="fa-brands fa-github"></i> Research Catalog · Cập nhật Q2 / 2026
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                40+ Repo Open Source <br />
+                <span class="gradient-text">Vibe Coding × Digital Marketing</span>
+            </h1>
+
+            <p class="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-slate-400 mb-10 leading-relaxed">
+                Tuyển chọn các repo <strong class="text-white">stars cao, license thương mại được, vẫn còn maintain</strong> — nguyên liệu để học viên tự "vibe code" thành tool marketing không giới hạn. Mỗi repo đều có <strong class="text-white">use case marketing cụ thể</strong> và đánh giá độ khó cho người không chuyên.
+            </p>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-12">
+                <div class="glass-card p-5 rounded-xl">
+                    <div class="text-3xl md:text-4xl font-extrabold gradient-text">39</div>
+                    <div class="text-xs text-slate-400 mt-1">Repo được tuyển</div>
+                </div>
+                <div class="glass-card p-5 rounded-xl">
+                    <div class="text-3xl md:text-4xl font-extrabold gradient-text">~1.5M</div>
+                    <div class="text-xs text-slate-400 mt-1">⭐ Stars tổng cộng</div>
+                </div>
+                <div class="glass-card p-5 rounded-xl">
+                    <div class="text-3xl md:text-4xl font-extrabold gradient-text">4</div>
+                    <div class="text-xs text-slate-400 mt-1">Nhóm chức năng</div>
+                </div>
+                <div class="glass-card p-5 rounded-xl">
+                    <div class="text-3xl md:text-4xl font-extrabold gradient-text">90%</div>
+                    <div class="text-xs text-slate-400 mt-1">License thương mại OK</div>
+                </div>
+            </div>
+
+            <!-- Filter criteria -->
+            <div class="mt-12 max-w-4xl mx-auto glass-card rounded-xl border border-white/10 overflow-hidden text-left shadow-2xl">
+                <div class="flex items-center px-4 py-2 bg-darker border-b border-white/10 gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <span class="ml-2 text-xs text-slate-500 font-mono">filters.yaml</span>
+                </div>
+                <div class="p-6 font-mono text-sm md:text-base">
+                    <p class="text-neon"># Bộ lọc đã áp dụng</p>
+                    <p class="text-slate-300 mt-3"><span class="text-accent">stars:</span>           <span class="text-slate-100">>= 5,000</span> <span class="text-slate-500"># đã được community kiểm chứng</span></p>
+                    <p class="text-slate-300"><span class="text-accent">maintained:</span>     <span class="text-slate-100">commit gần đây 2025-2026</span></p>
+                    <p class="text-slate-300"><span class="text-accent">license:</span>         <span class="text-slate-100">MIT / Apache / BSD</span> <span class="text-slate-500"># học viên đóng gói SaaS được</span></p>
+                    <p class="text-slate-300"><span class="text-accent">non_coder_friendly:</span> <span class="text-slate-100">true</span> <span class="text-slate-500"># docs tốt, setup đơn giản</span></p>
+                    <p class="text-slate-300"><span class="text-accent">white_hat:</span>       <span class="text-slate-100">true</span> <span class="text-slate-500"># không chứa tool spam / abuse</span></p>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="mt-10 flex flex-wrap justify-center gap-3 text-xs">
+                <span class="pill pill-green"><i class="fa-solid fa-shield-halved"></i> MIT / Apache / BSD — bán SaaS thoải mái</span>
+                <span class="pill pill-yellow"><i class="fa-solid fa-triangle-exclamation"></i> Fair-Code / MPL — đọc kỹ trước khi resell</span>
+                <span class="pill pill-red"><i class="fa-solid fa-lock"></i> GPL / AGPL — phải mở source nếu phát hành</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ============================================== -->
+    <!-- SECTION 1: WEB SCRAPING & DATA -->
+    <!-- ============================================== -->
+    <section id="scraping" class="py-20 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-end justify-between flex-wrap gap-6 mb-12">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-accent text-xs font-bold mb-3 border border-accent/30">
+                        <i class="fa-solid fa-spider"></i> NHÓM 1 / 4
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-3">Web Scraping & Data Collection</h2>
+                    <p class="text-slate-400 text-lg max-w-3xl">Cào data đối thủ, social listening, lead scraping, SERP, marketplace — nguyên liệu thô của mọi quyết định marketing.</p>
+                </div>
+                <div class="text-right text-sm text-slate-500">
+                    <div>9 repo</div>
+                    <div>~580k ⭐ tổng</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Repo 1: Crawl4AI -->
+                <a href="https://github.com/unclecode/crawl4ai" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Crawl4AI</h3>
+                            <p class="text-xs text-slate-500 font-mono">unclecode/crawl4ai</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~58k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">Apache 2.0</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Crawler tối ưu cho LLM — convert HTML thành markdown/JSON sạch để feed thẳng vào AI.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Cào landing page, blog, review đối thủ → đẩy vào ChatGPT để phân tích sentiment, tone of voice, USP.</p>
+                    </div>
+                </a>
+
+                <!-- Repo 2: Firecrawl -->
+                <a href="https://github.com/firecrawl/firecrawl" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Firecrawl</h3>
+                            <p class="text-xs text-slate-500 font-mono">firecrawl/firecrawl</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~50k+</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">TypeScript</span>
+                        <span class="pill pill-yellow">AGPL (cloud)</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">API hiện đại biến website thành markdown/JSON. Tự xử anti-bot, JS rendering.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Trích catalog sản phẩm đối thủ, scrape SERP / featured snippet, build lead DB từ directory.</p>
+                    </div>
+                </a>
+
+                <!-- Repo 3: ScrapeGraphAI -->
+                <a href="https://github.com/ScrapeGraphAI/Scrapegraph-ai" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">ScrapeGraphAI</h3>
+                            <p class="text-xs text-slate-500 font-mono">ScrapeGraphAI/Scrapegraph-ai</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~21k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Scraper điều khiển bằng <em>prompt tự nhiên</em>. Khỏi học XPath / CSS selector.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Gõ "lấy giá và spec sản phẩm" → có ngay JSON. Lý tưởng cho marketer prototype nhanh.</p>
+                    </div>
+                </a>
+
+                <!-- Repo 4: Scrapy -->
+                <a href="https://github.com/scrapy/scrapy" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Scrapy</h3>
+                            <p class="text-xs text-slate-500 font-mono">scrapy/scrapy</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~58k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">BSD-3</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Framework crawl cấp doanh nghiệp — middleware, pipeline, throttle, retry.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Crawl Shopee/Lazada theo dõi giá đối thủ hằng ngày, xuất Excel cho team pricing.</p>
+                    </div>
+                </a>
+
+                <!-- Repo 5: Playwright -->
+                <a href="https://github.com/microsoft/playwright" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Playwright</h3>
+                            <p class="text-xs text-slate-500 font-mono">microsoft/playwright</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~83k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">TS / Python</span>
+                        <span class="pill pill-green">Apache 2.0</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Tự động hóa đa trình duyệt (Chrome / FF / WebKit) — Microsoft maintain.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Cào trang JS-heavy (SPA), screenshot ad đối thủ, test A/B landing page.</p>
+                    </div>
+                </a>
+
+                <!-- Repo 6: Puppeteer -->
+                <a href="https://github.com/puppeteer/puppeteer" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Puppeteer</h3>
+                            <p class="text-xs text-slate-500 font-mono">puppeteer/puppeteer</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~88k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">JavaScript</span>
+                        <span class="pill pill-green">Apache 2.0</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Headless Chrome control — chuẩn de-facto cho automation Node.js.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Xuất PDF báo cáo từ dashboard analytics, screenshot proof of concept cho client.</p>
+                    </div>
+                </a>
+
+                <!-- Repo 7: yt-dlp -->
+                <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">yt-dlp</h3>
+                            <p class="text-xs text-slate-500 font-mono">yt-dlp/yt-dlp</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~110k+</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">Unlicense</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Download + extract metadata từ 1000+ nền tảng (YouTube / TikTok / IG / FB).</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Theo dõi view/comment kênh đối thủ, scrape caption TikTok phân tích trend, build influencer outreach list.</p>
+                    </div>
+                </a>
+
+                <!-- Repo 8: Selenium -->
+                <a href="https://github.com/SeleniumHQ/selenium" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Selenium</h3>
+                            <p class="text-xs text-slate-500 font-mono">SeleniumHQ/selenium</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~32k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Multi-lang</span>
+                        <span class="pill pill-green">Apache 2.0</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Veteran của browser automation — hỗ trợ Python, Java, JS, C#, Ruby, Go.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Test funnel checkout đối thủ, simulate click/scroll khi scrape phân trang.</p>
+                    </div>
+                </a>
+
+                <!-- Repo 9: Requests -->
+                <a href="https://github.com/psf/requests" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Requests</h3>
+                            <p class="text-xs text-slate-500 font-mono">psf/requests</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~54k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">Apache 2.0</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">HTTP library Python kinh điển. Foundation của hầu hết scraper Python.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Gọi REST API (FB Graph, Google Search Console), poll giá sản phẩm, đẩy lead vào CRM.</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- SECTION 2: CONTENT & SEO AI -->
+    <!-- ============================================== -->
+    <section id="content" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-end justify-between flex-wrap gap-6 mb-12">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/10 text-neon text-xs font-bold mb-3 border border-neon/30">
+                        <i class="fa-solid fa-pen-nib"></i> NHÓM 2 / 4
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-3">Content, SEO & AI Copywriting</h2>
+                    <p class="text-slate-400 text-lg max-w-3xl">Sinh hàng loạt bài SEO, kịch bản video, email copy, ads copy — sườn cho mọi quy trình content tự động.</p>
+                </div>
+                <div class="text-right text-sm text-slate-500">
+                    <div>10 repo</div>
+                    <div>~770k ⭐ tổng</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- 1. Ollama -->
+                <a href="https://github.com/ollama/ollama" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Ollama</h3>
+                            <p class="text-xs text-slate-500 font-mono">ollama/ollama</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~145k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Go</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Chạy LLM (Llama, Mistral, Qwen) <strong>local</strong>, một dòng lệnh — zero API cost.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Backbone LLM cho mọi tool content — sinh 1000 mô tả SP mà không tốn một xu API.</p>
+                    </div>
+                </a>
+
+                <!-- 2. Dify -->
+                <a href="https://github.com/langgenius/dify" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Dify</h3>
+                            <p class="text-xs text-slate-500 font-mono">langgenius/dify</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~110k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python / TS</span>
+                        <span class="pill pill-yellow">Apache + addendum</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">LLM platform production-ready — RAG + agent + workflow visual builder.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Workflow agentic: research → outline → draft → SEO check → publish. Ship trong vài giờ.</p>
+                    </div>
+                </a>
+
+                <!-- 3. Open WebUI -->
+                <a href="https://github.com/open-webui/open-webui" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Open WebUI</h3>
+                            <p class="text-xs text-slate-500 font-mono">open-webui/open-webui</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~100k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python / React</span>
+                        <span class="pill pill-yellow">BSD-3 + brand</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Self-hosted "ChatGPT" với RAG + multi-model, ghép ngon với Ollama.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Upload brand guideline / tone of voice docs → AI viết bài luôn đúng giọng thương hiệu.</p>
+                    </div>
+                </a>
+
+                <!-- 4. LangChain -->
+                <a href="https://github.com/langchain-ai/langchain" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">LangChain</h3>
+                            <p class="text-xs text-slate-500 font-mono">langchain-ai/langchain</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~95k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python / TS</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Framework xây LLM app — chains, memory, tools, agents, RAG. Tích hợp 100+ service.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Pipeline tùy biến: keyword research → brief → draft → SEO optimize → auto-publish.</p>
+                    </div>
+                </a>
+
+                <!-- 5. RAGFlow -->
+                <a href="https://github.com/infiniflow/ragflow" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">RAGFlow</h3>
+                            <p class="text-xs text-slate-500 font-mono">infiniflow/ragflow</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~60k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python / React</span>
+                        <span class="pill pill-green">Apache 2.0</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">RAG engine cấp enterprise — ingest doc + chunk thông minh + cite source.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Ingest whitepaper, review khách hàng → AI sinh ad copy có trích nguồn (bắt buộc cho tài chính / dược).</p>
+                    </div>
+                </a>
+
+                <!-- 6. Flowise -->
+                <a href="https://github.com/FlowiseAI/Flowise" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Flowise</h3>
+                            <p class="text-xs text-slate-500 font-mono">FlowiseAI/Flowise</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~38k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">TypeScript</span>
+                        <span class="pill pill-green">Apache 2.0</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Drag-and-drop builder cho LLM workflow — deploy thẳng làm API endpoint.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Marketer không code: kéo node "keyword → brief → article → SEO check" thành flow chạy được.</p>
+                    </div>
+                </a>
+
+                <!-- 7. CrewAI -->
+                <a href="https://github.com/crewAIInc/crewAI" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">CrewAI</h3>
+                            <p class="text-xs text-slate-500 font-mono">crewAIInc/crewAI</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~30k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Multi-agent role-play — agent có "vai trò" và bàn bạc với nhau để giải task.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Team AI: Researcher → Writer → Editor → Publisher. Sinh 100 bài SEO chất lượng cao.</p>
+                    </div>
+                </a>
+
+                <!-- 8. MetaGPT -->
+                <a href="https://github.com/FoundationAgents/MetaGPT" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">MetaGPT</h3>
+                            <p class="text-xs text-slate-500 font-mono">FoundationAgents/MetaGPT</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~46k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Mô phỏng "công ty phần mềm" — PM, architect, dev cùng giải requirement.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">"Tạo 50 bài LinkedIn cho launch Q2" → tự sinh PRD, lịch đăng, biến thể, checklist duyệt.</p>
+                    </div>
+                </a>
+
+                <!-- 9. Coqui TTS -->
+                <a href="https://github.com/coqui-ai/TTS" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Coqui TTS</h3>
+                            <p class="text-xs text-slate-500 font-mono">coqui-ai/TTS</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~38k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-yellow">MPL-2.0 (model CPML)</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">TTS deep learning — 1100+ ngôn ngữ, voice cloning XTTS chỉ với 6 giây sample.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Script ads → voice-over giọng KOL của brand. Một kịch bản, N ngôn ngữ.</p>
+                    </div>
+                </a>
+
+                <!-- 10. n8n -->
+                <a href="https://github.com/n8n-io/n8n" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">n8n</h3>
+                            <p class="text-xs text-slate-500 font-mono">n8n-io/n8n</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~85k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">TypeScript</span>
+                        <span class="pill pill-yellow">Sustainable Use (fair-code)</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Low-code workflow — 400+ integration, có node AI native.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">CMS → Email → Social → Analytics. Trigger: blog mới → auto-promo trên mọi kênh.</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- SECTION 3: VIDEO & MEDIA -->
+    <!-- ============================================== -->
+    <section id="media" class="py-20 bg-darker">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-end justify-between flex-wrap gap-6 mb-12">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-bold mb-3 border border-purple-500/30">
+                        <i class="fa-solid fa-clapperboard"></i> NHÓM 3 / 4
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-3">Video, Image & Media Processing</h2>
+                    <p class="text-slate-400 text-lg max-w-3xl">Render video hàng loạt, ghép sub, watermark, upscale, AI image gen — xưởng media của bạn, vận hành 24/7.</p>
+                </div>
+                <div class="text-right text-sm text-slate-500">
+                    <div>10 repo</div>
+                    <div>~360k ⭐ tổng</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- 1. MoviePy -->
+                <a href="https://github.com/Zulko/moviepy" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">MoviePy</h3>
+                            <p class="text-xs text-slate-500 font-mono">Zulko/moviepy</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~14k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Video editing trong Python — concat, overlay, text, transition, audio.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Chèn logo + subtitle vào batch 200 short video, tạo intro/outro động cho TikTok loạt.</p>
+                    </div>
+                </a>
+
+                <!-- 2. Whisper -->
+                <a href="https://github.com/openai/whisper" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">OpenAI Whisper</h3>
+                            <p class="text-xs text-slate-500 font-mono">openai/whisper</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~98k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">ASR đa ngôn ngữ — speech-to-text gần độ chính xác con người, 99 ngôn ngữ.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Auto-sub cho UGC video, transcribe podcast → repurpose thành 10 bài blog SEO.</p>
+                    </div>
+                </a>
+
+                <!-- 3. faster-whisper -->
+                <a href="https://github.com/SYSTRAN/faster-whisper" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">faster-whisper</h3>
+                            <p class="text-xs text-slate-500 font-mono">SYSTRAN/faster-whisper</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~22k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Whisper viết lại bằng CTranslate2 — nhanh 4×, ăn ít RAM, chạy CPU OK.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Transcribe 500 video voice-over trong 1 đêm thay vì 4 đêm. Drop-in replacement.</p>
+                    </div>
+                </a>
+
+                <!-- 4. whisper.cpp -->
+                <a href="https://github.com/ggml-org/whisper.cpp" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">whisper.cpp</h3>
+                            <p class="text-xs text-slate-500 font-mono">ggml-org/whisper.cpp</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~48k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">C/C++</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Port Whisper sang C++ — chạy ngon trên Mac M-series, mobile, browser (WASM).</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">App transcribe offline cho khách hàng cao cấp (data không rời máy) — bán SaaS B2B.</p>
+                    </div>
+                </a>
+
+                <!-- 5. ComfyUI -->
+                <a href="https://github.com/comfyanonymous/ComfyUI" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">ComfyUI</h3>
+                            <p class="text-xs text-slate-500 font-mono">comfyanonymous/ComfyUI</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~69k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-red">GPL-3</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Node-based UI cho Stable Diffusion + ControlNet. API ngon cho automation.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Sinh 1000 ảnh SP từ prompt list, A/B creative; ControlNet giữ branding nhất quán.</p>
+                    </div>
+                    <p class="text-[10px] text-red-400 mt-2"><i class="fa-solid fa-flag"></i> GPL-3: Wrap SaaS phải mở source.</p>
+                </a>
+
+                <!-- 6. InvokeAI -->
+                <a href="https://github.com/invoke-ai/InvokeAI" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">InvokeAI</h3>
+                            <p class="text-xs text-slate-500 font-mono">invoke-ai/InvokeAI</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~25k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">Apache 2.0</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Web UI chuyên nghiệp cho Stable Diffusion — inpainting, upscaling, REST API.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Tạo product mockup, inpainting batch ảnh background — đóng gói SaaS hợp pháp.</p>
+                    </div>
+                </a>
+
+                <!-- 7. Real-ESRGAN -->
+                <a href="https://github.com/xinntao/Real-ESRGAN" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Real-ESRGAN</h3>
+                            <p class="text-xs text-slate-500 font-mono">xinntao/Real-ESRGAN</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~31k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">BSD-3</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Upscale ảnh 2×–4× bằng AI mà không vỡ chi tiết. Có model anime riêng.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Upscale 200 ảnh chụp điện thoại → chuẩn print quality / retina cho landing page.</p>
+                    </div>
+                </a>
+
+                <!-- 8. rembg -->
+                <a href="https://github.com/danielgatis/rembg" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">rembg</h3>
+                            <p class="text-xs text-slate-500 font-mono">danielgatis/rembg</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~17k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Remove background AI (U²-Net) — ảnh + frame video, có web API.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">500 ảnh SP → transparent PNG cho marketplace; green-screen replace cho UGC.</p>
+                    </div>
+                </a>
+
+                <!-- 9. Pillow -->
+                <a href="https://github.com/python-pillow/Pillow" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Pillow (PIL)</h3>
+                            <p class="text-xs text-slate-500 font-mono">python-pillow/Pillow</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~12k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">MIT-CMU</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Image processing nền tảng — resize, watermark, text overlay, 30+ format.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Backbone tool batch — resize 1000 ảnh + thêm watermark + đổi format trong 1 script.</p>
+                    </div>
+                </a>
+
+                <!-- 10. PySceneDetect -->
+                <a href="https://github.com/Breakthrough/PySceneDetect" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">PySceneDetect</h3>
+                            <p class="text-xs text-slate-500 font-mono">Breakthrough/PySceneDetect</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~5k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">BSD-3</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Detect scene cut tự động — split video dài thành clip ngắn.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Cắt podcast 1 tiếng → 50 short reel cho IG/TikTok; tạo highlight reel từ stream.</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- SECTION 4: AUTOMATION & POSTING -->
+    <!-- ============================================== -->
+    <section id="automation" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-end justify-between flex-wrap gap-6 mb-12">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 text-pink-400 text-xs font-bold mb-3 border border-pink-500/30">
+                        <i class="fa-solid fa-robot"></i> NHÓM 4 / 4
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-3">Browser & Workflow Automation</h2>
+                    <p class="text-slate-400 text-lg max-w-3xl">Đăng đa kênh, scheduler, RPA, AI browser agent — biến ý tưởng thành dòng chảy tự động chạy 24/7.</p>
+                </div>
+                <div class="text-right text-sm text-slate-500">
+                    <div>10 repo</div>
+                    <div>~440k ⭐ tổng</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- 1. n8n -->
+                <a href="https://github.com/n8n-io/n8n" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">n8n</h3>
+                            <p class="text-xs text-slate-500 font-mono">n8n-io/n8n</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~85k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">TypeScript</span>
+                        <span class="pill pill-yellow">Sustainable Use</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Workflow visual + 400+ integration + AI native. Self-host miễn phí.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Đăng đa kênh + retry tự động, A/B ad copy qua API, sync lead vào CRM.</p>
+                    </div>
+                    <p class="text-[10px] text-yellow-400 mt-2"><i class="fa-solid fa-flag"></i> Fair-code: bán workflow OK, không bán lại nền tảng n8n.</p>
+                </a>
+
+                <!-- 2. browser-use -->
+                <a href="https://github.com/browser-use/browser-use" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Browser Use</h3>
+                            <p class="text-xs text-slate-500 font-mono">browser-use/browser-use</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~65k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Python</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">AI agent điều khiển trình duyệt như con người — không cần script trước.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Auto-fill lead form, scrape giá, đăng bài qua UI khi nền tảng không có API mở.</p>
+                    </div>
+                </a>
+
+                <!-- 3. Huginn -->
+                <a href="https://github.com/huginn/huginn" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Huginn</h3>
+                            <p class="text-xs text-slate-500 font-mono">huginn/huginn</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~46k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Ruby</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Self-hosted IFTTT — agent monitor web, watch event, trigger action.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Monitor đối thủ đổi giá → auto trigger campaign khuyến mãi đối ứng.</p>
+                    </div>
+                </a>
+
+                <!-- 4. Node-RED -->
+                <a href="https://github.com/node-red/node-red" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Node-RED</h3>
+                            <p class="text-xs text-slate-500 font-mono">node-red/node-red</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~22k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">JavaScript</span>
+                        <span class="pill pill-green">Apache 2.0</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Flow-based programming — kéo thả node nối API + service.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Webhook form → Slack notify → CRM contact → Email — không một dòng code.</p>
+                    </div>
+                </a>
+
+                <!-- 5. Activepieces -->
+                <a href="https://github.com/activepieces/activepieces" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Activepieces</h3>
+                            <p class="text-xs text-slate-500 font-mono">activepieces/activepieces</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~13k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">TypeScript</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Zapier alternative open-source — 280+ MCP piece cho Claude / Cursor.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Trigger email sequence khi có brand mention; sync CRM realtime.</p>
+                    </div>
+                </a>
+
+                <!-- 6. Stagehand -->
+                <a href="https://github.com/browserbase/stagehand" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Stagehand</h3>
+                            <p class="text-xs text-slate-500 font-mono">browserbase/stagehand</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~17k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">TypeScript</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">AI browser SDK — natural language + code lai, auto-heal khi UI thay đổi.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Automation bền hơn — site update layout không phải sửa script lại từ đầu.</p>
+                    </div>
+                </a>
+
+                <!-- 7. Mixpost -->
+                <a href="https://github.com/inovector/mixpost" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Mixpost</h3>
+                            <p class="text-xs text-slate-500 font-mono">inovector/mixpost</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~3k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">PHP / Laravel</span>
+                        <span class="pill pill-green">MIT</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Buffer alternative self-host — schedule social, content calendar, analytics.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Cài 1 lần, đăng FB/IG/LinkedIn/X/TikTok không giới hạn — không trả $50/tháng cho Buffer.</p>
+                    </div>
+                    <p class="text-[10px] text-slate-500 mt-2"><i class="fa-solid fa-circle-info"></i> Stars thấp hơn ngưỡng 5k nhưng quá hữu dụng cho marketer — đáng học.</p>
+                </a>
+
+                <!-- 8. Postiz -->
+                <a href="https://github.com/gitroomhq/postiz-app" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Postiz</h3>
+                            <p class="text-xs text-slate-500 font-mono">gitroomhq/postiz-app</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~24k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">TypeScript</span>
+                        <span class="pill pill-red">AGPL-3</span>
+                        <span class="pill pill-slate diff-easy">● Dễ</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Agentic social scheduler — AI viết caption, OAuth chính thức tới mọi nền tảng lớn.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Đăng 30 reel + caption AI lên 9 nền tảng cùng lúc, có analytics + team collab.</p>
+                    </div>
+                    <p class="text-[10px] text-red-400 mt-2"><i class="fa-solid fa-flag"></i> AGPL: Tự dùng OK, đóng gói SaaS bán phải mở source.</p>
+                </a>
+
+                <!-- 9. Windmill -->
+                <a href="https://github.com/windmill-labs/windmill" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Windmill</h3>
+                            <p class="text-xs text-slate-500 font-mono">windmill-labs/windmill</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~16k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">Rust / Svelte</span>
+                        <span class="pill pill-red">AGPL-3</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Code-first workflow — biến script Python/TS/Go thành workflow + UI + API.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">Internal tool team marketing — script Python custom + giao diện click-to-run cho non-tech.</p>
+                    </div>
+                    <p class="text-[10px] text-red-400 mt-2"><i class="fa-solid fa-flag"></i> AGPL: Internal tool OK, không bán SaaS đóng được.</p>
+                </a>
+
+                <!-- 10. Playwright -->
+                <a href="https://github.com/microsoft/playwright" target="_blank" class="repo-card rounded-2xl p-6 block group">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-neon transition">Playwright</h3>
+                            <p class="text-xs text-slate-500 font-mono">microsoft/playwright</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-400"><i class="fa-solid fa-star"></i> ~83k</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mb-4">
+                        <span class="pill pill-blue">TS / Python</span>
+                        <span class="pill pill-green">Apache 2.0</span>
+                        <span class="pill pill-slate diff-medium">● Trung bình</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">Auto-wait thông minh, multi-browser, anti-flake — chuẩn enterprise.</p>
+                    <div class="border-t border-white/5 pt-3">
+                        <p class="text-xs text-neon font-bold mb-1">USE CASE</p>
+                        <p class="text-xs text-slate-300">RPA "tay tơ" giả thao tác user, chống ban; backbone của bot đăng bài white-hat.</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- RECOMMENDED STACK -->
+    <!-- ============================================== -->
+    <section id="stack" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1/2 bg-neon/10 blur-[150px] -z-10"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Stack Đề Xuất Cho <span class="gradient-text">Vibe Coder Marketing</span></h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">3 stack mẫu — học viên có thể chọn 1 và build studio marketing automation hoàn chỉnh.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+
+                <!-- Stack 1 -->
+                <div class="glass-card rounded-2xl p-8 border-t-4 border-t-accent">
+                    <div class="text-accent text-3xl mb-4"><i class="fa-solid fa-rocket"></i></div>
+                    <h3 class="text-2xl font-bold mb-2 text-white">Solo Marketer Stack</h3>
+                    <p class="text-slate-400 text-sm mb-6">Cho freelancer / 1-người. Setup 1 chiều laptop, chạy local, zero API cost.</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">Ollama</strong> · LLM local</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">Crawl4AI</strong> · cào data đối thủ</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">MoviePy + Whisper</strong> · video & sub</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">rembg + Pillow</strong> · ảnh batch</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">n8n</strong> · workflow đăng bài</span></li>
+                    </ul>
+                    <div class="mt-6 pt-6 border-t border-white/10">
+                        <p class="text-xs text-slate-500">Chi phí: <strong class="text-neon">$0/tháng</strong> · Cần GPU 8GB+</p>
+                    </div>
+                </div>
+
+                <!-- Stack 2 -->
+                <div class="glass-card rounded-2xl p-8 border-t-4 border-t-neon relative">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-neon text-dark text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">Khuyến nghị</div>
+                    <div class="text-neon text-3xl mb-4"><i class="fa-solid fa-bolt"></i></div>
+                    <h3 class="text-2xl font-bold mb-2 text-white">Agency Stack</h3>
+                    <p class="text-slate-400 text-sm mb-6">Cho agency / team 3-10 người. Mạnh, dễ scale, có UI cho non-tech.</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">Dify hoặc Flowise</strong> · UI agent</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">CrewAI</strong> · multi-agent content</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">Firecrawl + ScrapeGraphAI</strong> · data</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">ComfyUI + Real-ESRGAN</strong> · creative</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">Activepieces + Postiz</strong> · auto + post</span></li>
+                    </ul>
+                    <div class="mt-6 pt-6 border-t border-white/10">
+                        <p class="text-xs text-slate-500">Chi phí: <strong class="text-neon">~$50/tháng</strong> · VPS + ít API</p>
+                    </div>
+                </div>
+
+                <!-- Stack 3 -->
+                <div class="glass-card rounded-2xl p-8 border-t-4 border-t-purple-500">
+                    <div class="text-purple-400 text-3xl mb-4"><i class="fa-solid fa-crown"></i></div>
+                    <h3 class="text-2xl font-bold mb-2 text-white">SaaS Builder Stack</h3>
+                    <p class="text-slate-400 text-sm mb-6">Cho học viên đóng gói tool đi bán. Toàn license thân thiện thương mại.</p>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">LangChain</strong> · MIT, foundation</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">InvokeAI</strong> · Apache, image SaaS</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">faster-whisper</strong> · MIT, scale</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">Playwright</strong> · Apache, RPA</span></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-neon"></i><span><strong class="text-white">Stagehand</strong> · MIT, AI browser</span></li>
+                    </ul>
+                    <div class="mt-6 pt-6 border-t border-white/10">
+                        <p class="text-xs text-slate-500">License: <strong class="text-neon">100% bán được</strong> · Cần dev kèm</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quick win example -->
+            <div class="mt-16 glass-card rounded-2xl border border-white/10 overflow-hidden shadow-2xl">
+                <div class="flex items-center px-4 py-2 bg-darker border-b border-white/10 gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <span class="ml-2 text-xs text-slate-500 font-mono">vibe_prompt_quick_win.md</span>
+                </div>
+                <div class="p-6 md:p-8 font-mono text-sm">
+                    <p class="text-neon mb-3"># Prompt mẫu: Tool Auto-Render TikTok hàng loạt (45 giây code xong)</p>
+                    <p class="text-slate-300">Dùng <span class="text-accent">MoviePy</span> + <span class="text-accent">faster-whisper</span> + <span class="text-accent">Pillow</span>:</p>
+                    <p class="text-slate-100 mt-3">"Đọc danh sách video MP4 trong folder /input. Với mỗi video:</p>
+                    <p class="text-slate-100 ml-4">1. Dùng faster-whisper transcribe → file SRT.</p>
+                    <p class="text-slate-100 ml-4">2. MoviePy: chèn SRT thành caption động giữa khung.</p>
+                    <p class="text-slate-100 ml-4">3. Overlay logo PNG vào góc phải-trên (Pillow).</p>
+                    <p class="text-slate-100 ml-4">4. Crop 9:16, render 1080×1920, xuất /output/{tên_gốc}_tiktok.mp4."</p>
+                    <p class="text-slate-500 mt-4">>> Cursor / Claude tạo file <span class="text-accent">render.py</span>...</p>
+                    <p class="text-neon">>> Chạy lần đầu thành công sau ~3 phút debug. ✓</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- LICENSE LEGEND / DISCLAIMER -->
+    <!-- ============================================== -->
+    <section class="py-20 bg-darker border-y border-white/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">Hiểu Đúng Về License Trước Khi Bán Tool</h2>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-l-neon">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="pill pill-green">MIT / Apache / BSD</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-2">An toàn để bán SaaS</h4>
+                    <p class="text-slate-400 text-sm">Bạn có thể wrap, sửa đổi, đóng gói thành phần mềm trả phí mà <strong>không cần mở source</strong>. Chỉ cần giữ thông báo bản quyền gốc.</p>
+                    <p class="text-xs text-slate-500 mt-3"><i class="fa-solid fa-circle-check text-neon"></i> Khuyến nghị cho học viên muốn kiếm tiền.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-l-warning">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="pill pill-yellow">Fair-Code / MPL / AGPL (cloud)</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-2">Đọc kỹ điều khoản</h4>
+                    <p class="text-slate-400 text-sm">n8n, Firecrawl (cloud), Coqui — thường <strong>tự dùng / sell workflow OK</strong> nhưng không được bán lại nền tảng. Đọc tab License trên GitHub.</p>
+                    <p class="text-xs text-slate-500 mt-3"><i class="fa-solid fa-triangle-exclamation text-warning"></i> Phù hợp tự dùng hoặc bán dịch vụ chứ không bán software.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-l-danger">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="pill pill-red">GPL / AGPL</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-2">Bị "lây" nguồn mở</h4>
+                    <p class="text-slate-400 text-sm">ComfyUI, Postiz, Windmill — nếu phân phối phần mềm <strong>phải mở source</strong> toàn bộ phần code dùng nó. AGPL còn áp dụng cả khi chạy SaaS.</p>
+                    <p class="text-xs text-slate-500 mt-3"><i class="fa-solid fa-ban text-danger"></i> Tự dùng nội bộ vô tư, đóng gói bán sẽ rủi ro pháp lý.</p>
+                </div>
+            </div>
+
+            <div class="mt-10 glass-card rounded-2xl p-6 border border-warning/30">
+                <p class="text-sm text-slate-300"><i class="fa-solid fa-circle-info text-warning mr-2"></i> <strong>Lưu ý quan trọng:</strong> Star count cập nhật Q2/2026 từ web search — có thể lệch ±10%. Trước khi đưa vào giáo trình chính thức, hãy verify trực tiếp trên GitHub. License của một số repo có thể thay đổi (n8n từng đổi từ Apache sang Sustainable Use; nhiều repo Apache thêm addendum). Luôn check tab "License" mới nhất.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- CTA -->
+    <!-- ============================================== -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark to-slate-900 -z-10"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1/2 bg-neon/10 blur-[150px] -z-10"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-6">39 Repo. 4 Stack. <span class="gradient-text">Vô Hạn Tool.</span></h2>
+            <p class="text-xl text-slate-400 mb-12">Nguyên liệu đã sẵn — việc của khóa học là dạy bạn "nói chuyện" với AI để biến chúng thành tool của riêng bạn trong vài phút.</p>
+
+            <div class="glass-card rounded-3xl p-8 md:p-12 border border-neon/50 shadow-[0_0_50px_rgba(16,185,129,0.1)]">
+                <div class="grid md:grid-cols-3 gap-6 text-left mb-8">
+                    <div>
+                        <div class="text-neon text-2xl mb-2"><i class="fa-solid fa-1"></i></div>
+                        <h4 class="font-bold text-white mb-1">Chọn 1 stack</h4>
+                        <p class="text-slate-400 text-sm">Solo / Agency / SaaS Builder — phù hợp mục tiêu của bạn.</p>
+                    </div>
+                    <div>
+                        <div class="text-neon text-2xl mb-2"><i class="fa-solid fa-2"></i></div>
+                        <h4 class="font-bold text-white mb-1">Học Vibe Prompting</h4>
+                        <p class="text-slate-400 text-sm">12 buổi — mỗi buổi ra ít nhất 1 tool dùng được ngay.</p>
+                    </div>
+                    <div>
+                        <div class="text-neon text-2xl mb-2"><i class="fa-solid fa-3"></i></div>
+                        <h4 class="font-bold text-white mb-1">Ghép thành SaaS</h4>
+                        <p class="text-slate-400 text-sm">Build .EXE / web app, đóng gói license, đem bán.</p>
+                    </div>
+                </div>
+
+                <a href="#" class="block w-full glow-button bg-neon text-dark text-xl font-extrabold py-5 rounded-xl hover:scale-[1.02] transition-transform">
+                    THAM GIA KHÓA VIBE CODING <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+                <p class="mt-4 text-sm text-slate-500"><i class="fa-solid fa-shield-halved"></i> Bonus: Source code mẫu cho 10+ tool dựng từ chính các repo trong catalog này.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 bg-darker text-center border-t border-white/5">
+        <p class="text-slate-500 text-sm mb-2">© 2026 Vibe Coding Masterclass · Repo Catalog v1.0</p>
+        <p class="text-slate-600 text-xs">Khai phóng tiềm năng Digital Marketing bằng Open Source · Built with <i class="fa-solid fa-heart text-danger"></i> for Vietnamese marketers.</p>
+    </footer>
+
+</body>
+</html>

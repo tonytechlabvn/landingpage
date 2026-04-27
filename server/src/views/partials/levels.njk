@@ -1,0 +1,64 @@
+<section id="levels" class="py-24 relative">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-neon/10 rounded-full blur-[150px] -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <div class="section-tag bg-warning/10 text-warning border border-warning/30 mb-4">
+                <i class="fa-solid {{ content['levels.eyebrow_icon'] }}"></i> {{ content['levels.eyebrow'] }}
+            </div>
+            <h2 class="text-3xl md:text-5xl font-bold mb-4">{{ content['levels.headline'] }} <span class="gradient-text">{{ content['levels.headline_accent'] }}</span></h2>
+            <p class="text-slate-400 text-lg max-w-3xl mx-auto">{{ content['levels.subhead'] }}</p>
+        </div>
+
+        {# pill_color maps to CSS class suffix and border/text colors #}
+        {% set pillMap = {
+            'slate':  { pill: 'pill-slate',  border: 'border-l-slate-500',  numBg: 'bg-slate-700',         numText: 'text-slate-300',  eyebrow: 'text-slate-400'  },
+            'yellow': { pill: 'pill-yellow', border: 'border-l-warning',    numBg: 'bg-warning/20 border border-warning/50', numText: 'text-warning',    eyebrow: 'text-warning'    },
+            'green':  { pill: 'pill-green',  border: 'border-l-neon shadow-[0_0_40px_rgba(16,185,129,0.2)]', numBg: 'bg-neon/20 border-2 border-neon', numText: 'text-neon', eyebrow: 'text-neon' },
+            'purple': { pill: 'pill-purple', border: 'border-l-purple-500', numBg: 'bg-purple-500/20',      numText: 'text-purple-400', eyebrow: 'text-purple-400' },
+            'pink':   { pill: 'pill-pink',   border: 'border-l-pink-500',   numBg: 'bg-pink-500/20',        numText: 'text-pink-400',   eyebrow: 'text-pink-400'   }
+        } %}
+
+        <div class="space-y-4 max-w-5xl mx-auto">
+            {% for item in (content['levels.items'] or []) %}
+                {% set s = pillMap[item.pill_color] or pillMap['slate'] %}
+                <div class="level-card glass-card rounded-2xl p-6 border-l-4 {{ s.border }}">
+                    <div class="grid md:grid-cols-12 gap-4 items-center">
+                        <div class="md:col-span-1 text-center">
+                            <div class="w-12 h-12 mx-auto {{ s.numBg }} rounded-lg flex items-center justify-center font-extrabold {{ s.numText }} text-xl">{{ item.n }}</div>
+                        </div>
+                        <div class="md:col-span-7">
+                            <p class="text-xs {{ s.eyebrow }} font-bold uppercase tracking-wider">Level {{ item.n }} · {{ item.subtitle }}</p>
+                            <h3 class="font-bold text-white text-lg">{{ item.title }}</h3>
+                            <p class="text-sm text-slate-400">{{ item.description }}</p>
+                        </div>
+                        <div class="md:col-span-4">
+                            <span class="pill {{ s.pill }}"><i class="fa-solid {{ item.pill_icon }}"></i> {{ item.pill_label }}</span>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Course positioning summary -->
+        <div class="mt-12 glass-card rounded-2xl p-8 border border-neon/30 max-w-5xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-6 text-center">
+                <div>
+                    <p class="text-warning font-bold text-sm mb-2">{{ content['levels.summary_start_label'] }}</p>
+                    <p class="text-3xl font-extrabold text-white">{{ content['levels.summary_start_value'] }}</p>
+                    <p class="text-xs text-slate-400 mt-2">{{ content['levels.summary_start_note'] }}</p>
+                </div>
+                <div class="border-x border-white/10">
+                    <p class="text-neon font-bold text-sm mb-2">{{ content['levels.summary_after_label'] }}</p>
+                    <p class="text-3xl font-extrabold gradient-text">{{ content['levels.summary_after_value'] }}</p>
+                    <p class="text-xs text-slate-400 mt-2">{{ content['levels.summary_after_note'] }}</p>
+                </div>
+                <div>
+                    <p class="text-pink-400 font-bold text-sm mb-2">{{ content['levels.summary_future_label'] }}</p>
+                    <p class="text-3xl font-extrabold text-white">{{ content['levels.summary_future_value'] }}</p>
+                    <p class="text-xs text-slate-400 mt-2">{{ content['levels.summary_future_note'] }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

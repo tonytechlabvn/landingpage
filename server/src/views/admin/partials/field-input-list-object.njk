@@ -1,0 +1,26 @@
+{# array-of-objects: repeating cards with add/remove. Supports
+   1 level of nesting (an itemField may itself be a list-object).
+   field.itemFields = subfield schemas; field.itemTitleField = name
+   of subfield to show in collapsed header. #}
+<div class="cms-list-object space-y-3"
+  data-cms-input
+  data-cms-list="object"
+  data-item-fields="{{ field.itemFieldsJson }}"
+  data-item-title-field="{{ field.itemTitleField or '' }}">
+
+  <div class="cms-items space-y-3">
+    {% for item in (field.value or []) %}
+      <div class="cms-item glass-card border border-white/10 rounded-lg p-4 bg-white/[0.02]"
+        data-item="{{ item | dump }}">
+        <!-- Item content rendered by JS on hydrate -->
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="flex items-center justify-between mt-3">
+    <button type="button" class="cms-add-item text-xs px-3 py-2 bg-accent/15 border border-accent/40 text-accent rounded-lg hover:bg-accent/25 transition font-bold">
+      <i class="fa-solid fa-plus mr-1"></i> Thêm mục mới
+    </button>
+    <span class="text-xs text-slate-500"><i class="fa-solid fa-arrows-up-down"></i> Kéo thả để sắp lại thứ tự</span>
+  </div>
+</div>
